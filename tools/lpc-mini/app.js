@@ -4,7 +4,7 @@ const sheetCtx=sheet.getContext("2d"),previewCtx=preview.getContext("2d");
 const controls=document.getElementById("controls"),statusText=document.getElementById("status");
 const exportButton=document.getElementById("export"),randomButton=document.getElementById("randomize");
 const animationSelect=document.getElementById("animation");
-let manifest=null,animationName="spellcast",cyclePosition=0,lastFrameTime=0,drawing=false,drawVersion=0;
+let manifest=null,animationName="spellcast",cyclePosition=0,lastFrameTime=0,drawing=false,drawVersion=0,skinTone="light";
 const selected=new Map(),imageCache=new Map();
 function genderNow(){
  const body=manifest.layers.find(x=>x.category==="body"&&x.id===selected.get("body"));
@@ -20,6 +20,35 @@ function normalizeSelections(){
   const items=availableItems(category);
   if(items.length&&!items.some(x=>x.id===selected.get(category)))selected.set(category,items[0].id);
  }
+}
+const bodyPalettes={
+ light:["#271920","#99423c","#cc8665","#E4A47C","#F9D5BA","#FAECE7"],
+ amber:["#281716","#9E3E37","#D28144","#EA9F54","#FDD082","#FBE7A4"],
+ olive:["#271920","#442725","#7F4C31","#AE6B3F","#D38B59","#E4A47C"],
+ taupe:["#271920","#503734","#785946","#936849","#BA8454","#C7935F"],
+ bronze:["#1A1213","#442725","#644133","#7F4C31","#AE6B3F","#D38B59"],
+ brown:["#120E10","#412B29","#5F4539","#76513A","#9C663E","#B8773F"],
+ black:["#000000","#1A1213","#2E1F1C","#442725","#603429","#7F4C31"],
+ blue:["#16171B","#46425D","#586B90","#748DA4","#A9C9CA","#C8E8E8"],
+ lavender:["#16171B","#393B44","#787C8F","#A0A5BC","#C9D0EE","#FBECE6"]
+};
+const skinSource=["#271920","#99423c","#cc8665","#E4A47C","#F9D5BA","#FAECE7"];
+function hexRgb(hex){return [parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16)];}
+function recolorBody(img){
+ if(skinTone==="light")return img;
+ const canvas=document.createElement("canvas");canvas.width=img.width;canvas.height=img.height;
+ const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.drawImage(img,0,0);
+ const pixels=ctx.getImageData(0,0,canvas.width,canvas.height),data=pixels.data;
+ const from=skinSource.map(hexRgb),to=bodyPalettes[skinTone].map(hexRgb);
+ for(let i=0;i<data.length;i+=4){
+  if(data[i+3]===0)continue;
+  for(let c=0;c<from.length;c++){
+   if(Math.abs(data[i]-from[c][0])<=1&&Math.abs(data[i+1]-from[c][1])<=1&&Math.abs(data[i+2]-from[c][2])<=1){
+    data[i]=to[c][0];data[i+1]=to[c][1];data[i+2]=to[c][2];break;
+   }
+  }
+ }
+ ctx.putImageData(pixels,0,0);return canvas;
 }
 function sourceFor(item,name){
  if(!(item.animations||[]).includes(name))return null;
@@ -82,7 +111,7 @@ async function init(){
    const items=manifest.layers.filter(x=>x.category===category);
    selected.set(category,items[0].id);
   }
-  normalizeSelections();renderControls();animationSelect.replaceChildren();
+  normalizeSelections();renderControls();document.getElementById("skin-tone").addEventListener("change",async e=>{skinTone=e.target.value;await drawCharacter();});animationSelect.replaceChildren();
   for(const [key,cfg] of Object.entries(manifest.animations)){const o=document.createElement("option");o.value=key;o.textContent=cfg.label;animationSelect.append(o);}
   animationSelect.addEventListener("change",async()=>{animationName=animationSelect.value;cyclePosition=0;await drawCharacter();});
   await drawCharacter();
