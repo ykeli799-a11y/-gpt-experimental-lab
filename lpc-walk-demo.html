@@ -123,6 +123,32 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#
     ctx.fillStyle="#25332c55";ctx.beginPath();ctx.ellipse(actor.x,actor.y-4,size*.23,7,0,0,Math.PI*2);ctx.fill();
     ctx.imageSmoothingEnabled=false;
     ctx.drawImage(actor.image,frame*64,row*64,64,64,drawX,drawY,size,size);
+    // Draw an independent pixel-art sword during the slash action.
+    if(currentAction==="slash"){
+      const route=actor.routes[actor.routeIndex];
+      const baseAngle=route.dir===3?0:route.dir===1?Math.PI:route.dir===2?Math.PI/2:-Math.PI/2;
+      const swing=[-0.85,-0.45,0,0.48,0.9,0.35][frameIndex]||0;
+      const angle=baseAngle+swing;
+      const handX=actor.x+route.dx*8*actor.scale-route.dy*5*actor.scale;
+      const handY=actor.y-31*actor.scale+route.dy*8*actor.scale+route.dx*5*actor.scale;
+      ctx.save();
+      ctx.translate(handX,handY);
+      ctx.rotate(angle);
+      ctx.lineCap="square";
+      // Handle and guard.
+      ctx.strokeStyle="#56351f";ctx.lineWidth=5*actor.scale;
+      ctx.beginPath();ctx.moveTo(-3*actor.scale,0);ctx.lineTo(10*actor.scale,0);ctx.stroke();
+      ctx.strokeStyle="#d5a64d";ctx.lineWidth=3*actor.scale;
+      ctx.beginPath();ctx.moveTo(8*actor.scale,-7*actor.scale);ctx.lineTo(8*actor.scale,7*actor.scale);ctx.stroke();
+      // Bright steel blade with a dark outline.
+      ctx.strokeStyle="#34444a";ctx.lineWidth=8*actor.scale;
+      ctx.beginPath();ctx.moveTo(11*actor.scale,0);ctx.lineTo(47*actor.scale,0);ctx.stroke();
+      ctx.strokeStyle="#dce8e8";ctx.lineWidth=4*actor.scale;
+      ctx.beginPath();ctx.moveTo(12*actor.scale,0);ctx.lineTo(44*actor.scale,0);ctx.stroke();
+      ctx.strokeStyle="#ffffff";ctx.lineWidth=1.5*actor.scale;
+      ctx.beginPath();ctx.moveTo(15*actor.scale,-1.5*actor.scale);ctx.lineTo(42*actor.scale,-1.5*actor.scale);ctx.stroke();
+      ctx.restore();
+    }
     ctx.fillStyle="#263b36";ctx.font="bold 11px system-ui";ctx.textAlign="center";
     ctx.fillText("旅人 "+String(index+1).padStart(2,"0"),actor.x,actor.y+8);
   }
