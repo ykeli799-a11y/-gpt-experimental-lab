@@ -1,9 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
-import { chromium } from "../lpc-character-generator/node_modules/playwright/index.mjs";
+import { chromium } from "../lpc-upstream/node_modules/playwright/index.mjs";
 
 const root = process.cwd();
-const generatorDir = path.join(root, "tools/lpc-character-generator");
+const generatorDir = path.join(root, "tools/lpc-upstream");
 const outputDir = path.join(root, "generated/lpc");
 const selectionHash = "sex=male&body=Body_Color_light&head=Human_Male_light&hair=Natural_violet&jacket=Iverness_cloak_black&legs=Long_Pants_orange&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword";
 const url = `http://127.0.0.1:4173/#${selectionHash}`;
@@ -24,8 +24,11 @@ try {
     if (!canvas.width || !canvas.height) return false;
     const ctx = canvas.getContext("2d");
     if (!ctx) return false;
-    const points = [[canvas.width / 2, 120], [canvas.width / 2, 700], [canvas.width / 2, 1500]];
-    return points.some(([x, y]) => ctx.getImageData(Math.floor(x), Math.floor(y), 1, 1).data[3] > 0);
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    for (let alpha = 3; alpha < pixels.length; alpha += 4) {
+      if (pixels[alpha] > 0) return true;
+    }
+    return false;
   }, null, { timeout: 180000 });
   const png = await page.evaluate(() => {
     const canvas = window.canvasRenderer.canvas;
