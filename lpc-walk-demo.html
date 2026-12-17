@@ -47,10 +47,11 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#
   const toggle=document.getElementById("toggle");
   const actionButtons=Array.from(document.querySelectorAll("[data-action]"));
   const actionConfigs={
-    // Use each LPC animation's own official sprite-sheet rows and frame cycle.
-    idle:{base:22,cycle:[0,0,1],fps:2,directional:true,moving:false},
-    walk:{base:8,cycle:[1,2,3,4,5,6,7,8],fps:9,directional:true,moving:true},
-    run:{base:38,cycle:[0,1,2,3,4,5,6,7],fps:12,directional:true,moving:true},
+    // Use the fully assembled walk rows for consistent clothing across every frame.
+    // Idle breathes subtly; run adds a stronger bounce and forward lean to distinguish its gait.
+    idle:{base:8,cycle:[1,5],fps:1.25,directional:true,moving:false,pose:"idle"},
+    walk:{base:8,cycle:[1,2,3,4,5,6,7,8],fps:9,directional:true,moving:true,pose:"walk"},
+    run:{base:8,cycle:[1,2,3,4,5,6,7,8],fps:14,directional:true,moving:true,pose:"run"},
     slash:{base:12,cycle:[0,1,2,3,4,5],fps:10,directional:true,moving:false},
     hurt:{base:20,cycle:[0,1,2,3,4,5],fps:9,directional:false,moving:false},
     spellcast:{base:0,cycle:[0,1,2,3,4,5,6],fps:8,directional:true,moving:false}
@@ -120,10 +121,20 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#
     const direction=actor.routes[actor.routeIndex].dir;
     const row=config.base+(config.directional?direction:0);
     const size=64*actor.scale;
-    const drawX=actor.x-size/2,drawY=actor.y-size+8;
+    const pose=config.pose||"walk";
+    const bob=pose==="idle"?Math.sin(elapsed*2.4+actor.phase)*1.15:
+      pose==="run"?Math.abs(Math.sin(elapsed*config.fps*0.5+actor.phase))*3.2:0;
+    const lean=pose==="run"?(actor.routes[actor.routeIndex].dir===3?-0.075:
+      actor.routes[actor.routeIndex].dir===1?0.075:0):0;
+    const drawX=-size/2,drawY=-size+8-bob;
     ctx.fillStyle="#25332c55";ctx.beginPath();ctx.ellipse(actor.x,actor.y-4,size*.23,7,0,0,Math.PI*2);ctx.fill();
     ctx.imageSmoothingEnabled=false;
+    ctx.save();
+    ctx.translate(actor.x,actor.y);
+    if(lean)ctx.rotate(lean);
+    if(pose==="run")ctx.scale(1.025,0.975);
     ctx.drawImage(actor.image,frame*64,row*64,64,64,drawX,drawY,size,size);
+    ctx.restore();
     // Draw an independent pixel-art sword during the slash action.
     if(currentAction==="slash"){
       const route=actor.routes[actor.routeIndex];
