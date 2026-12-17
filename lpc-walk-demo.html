@@ -39,10 +39,10 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#
     const id=String(i+1).padStart(2,"0");
     const image=new Image();
     const routes=[
-      {dx:1,dy:0,row:10},  // east
-      {dx:0,dy:1,row:9},   // south
-      {dx:-1,dy:0,row:8},  // west
-      {dx:0,dy:-1,row:7}   // north
+      {dx:1,dy:0,row:11},  // east: walk row 11
+      {dx:0,dy:1,row:10},  // south: walk row 10
+      {dx:-1,dy:0,row:9},  // west: walk row 9
+      {dx:0,dy:-1,row:8}   // north: walk row 8
     ];
     actors.push({
       image:image,x:70+((i*83)%810),y:365+((i*37)%175),
@@ -88,7 +88,8 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#
     // LPC walk cycle has 9 cells, but cell 0 is the standing transition.
     // Play only the 8 actual walking frames (1..8) to avoid a broken first step.
     const walkFrame=Math.floor((elapsed*8+actor.phase)%8)+1;
-    // LPC direction rows: north 7, west 8, south 9, east 10.
+    // Universal LPC walk animation starts at row 8 and occupies rows 8..11.
+    // Direction order from upstream: up, left, down, right.
     const row=actor.routes[actor.routeIndex].row;
     const size=64*actor.scale;
     const drawX=actor.x-size/2,drawY=actor.y-size+8;
