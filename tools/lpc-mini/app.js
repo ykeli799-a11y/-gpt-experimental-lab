@@ -96,6 +96,16 @@ exportButton.addEventListener("click",()=>{
  try{const a=document.createElement("a");a.download="lpc-character-"+genderNow()+"-"+animationName+".png";a.href=sheet.toDataURL("image/png");a.click();statusText.textContent="PNG 已產生，請查看瀏覽器下載項目。";}
  catch(e){statusText.textContent="匯出失敗：Canvas 可能受到跨來源圖片限制。"+e.message;}
 });
+function applyPreset(ids){
+ if(!manifest)return;
+ for(const id of ids){
+  const item=manifest.layers.find(x=>x.id===id);
+  if(item)selected.set(item.category,item.id);
+ }
+ renderControls();drawCharacter();
+}
+document.getElementById("preset-male").addEventListener("click",()=>applyPreset(["body_male","head_human_male","pants_orange","shoes_revised","armor_leather"]));
+document.getElementById("preset-female").addEventListener("click",()=>applyPreset(["body_female","head_female","pants_thin","shoes_thin","armor_leather_female"]));
 randomButton.addEventListener("click",async()=>{
  if(!manifest)return;
  const bodyItems=availableItems("body");selected.set("body",bodyItems[Math.floor(Math.random()*bodyItems.length)].id);
