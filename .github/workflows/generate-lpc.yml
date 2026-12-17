@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - ".github/workflows/generate-lpc.yml"
+      - "tools/lpc-auto/**"
 
 permissions:
   contents: write
