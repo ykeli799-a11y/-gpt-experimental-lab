@@ -1,31 +1,19 @@
 # LPC Mini Composer
 
-A small, reusable LPC layer-composition tool. It does not copy the upstream project or its full asset library.
+A lightweight Traditional Chinese character composer using a curated subset of the upstream LPC generator's compatible sprite layers. It does not clone the full asset library.
 
-## Current scope
-
-- Compose a character from a small ordered list of transparent PNG layers.
-- Reuse the same body, hair, clothing and equipment layers across characters.
-- Export a transparent PNG.
-- Keep each asset's author/license/source metadata alongside its file.
-- Keep the upstream generator as a Git submodule at `../lpc-character-generator/`.
-
-## Asset policy
-
-Only add a layer after selecting it for the starter set. Do not mirror the complete upstream assets folder. Each selected asset must retain its source path, author, and license from upstream metadata / CREDITS.csv.
-
-## Manifest
-
-Edit `assets.json`. Each layer entry has:
-- `id`: stable identifier
-- `label`: display name
-- `category`: body, head, hair, clothes, legs, weapon, shield, etc.
-- `src`: relative transparent PNG path, copied into this mini tool's `assets/` folder
-- `order`: draw order (lower is drawn first)
-- `license`, `author`, `source`: attribution
-
-The composer reads the manifest and draws selected layers in order. Canvas size and frame alignment must match across layers.
+## Current prototype
+- Loads a small pinned set of upstream LPC PNG layers directly from the upstream repository.
+- Composes layers using the upstream z-order values.
+- Animates a 64×64 preview from the 4-direction spellcast sheet.
+- Exports the composed transparent PNG sprite sheet.
+- Mobile-first controls and random composition.
 
 ## Run
+Open `index.html` from a static web host. The browser must allow fetching the pinned raw GitHub image URLs. If canvas export is blocked by cross-origin policy, copy only the selected PNGs into `assets/` and update `assets.json`.
 
-Open `index.html` in a browser or serve the repository with any static web server. The first implementation is deliberately asset-agnostic; the next step is to curate a tiny compatible starter set from the linked upstream submodule.
+## Licensing
+LPC assets have different licenses. The upstream project requires crediting authors for non-CC0 art and retaining detailed attribution. Each selected asset must be checked against the pinned upstream `CREDITS.csv`; the current prototype marks the attribution source and links the exact upstream credits file. Do not redistribute or publish a generated character without including the applicable asset-specific credits and complying with each license.
+
+Upstream source: https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
+Pinned source commit: `5062450da9533a28e24c80fb5da959af3c225b82`
