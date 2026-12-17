@@ -12,7 +12,8 @@ A lightweight Traditional Chinese character composer using a curated subset of t
 - Changing the body preset automatically switches incompatible head, pants, shoes and armor layers to the matching body type.
 - Layers are only included in animations listed as supported in `assets.json`. The black cloak supports spellcast, walk and slash; sword layers are currently static and shown only in idle.
 - Draws using LPC layer order and exports the currently selected animation as a transparent PNG sprite sheet.
-- Mobile-first controls and random composition.
+- One-tap male/female presets, mobile-first controls and random composition.
+- Body skin-tone recoloring based on the upstream ULPC body palette (light, amber, olive, taupe, bronze, brown, black, blue and lavender). Recoloring changes only matching body palette pixels; clothing and hair are untouched.
 - Exact author/license/source notes are in `ATTRIBUTION.md`.
 
 ## Run
@@ -22,9 +23,9 @@ Open `index.html` from a static web host. The browser must allow fetching the pi
 ## Known next steps
 
 - Test the page on a real mobile browser, including image loading and PNG export.
-- Add compatible female body and clothing layers.
+- Verify all male/female layer combinations visually, including hair and clothing alignment.
 - Add more weapon poses and verify all animation-specific layer sizes and alignment.
-- Add body/skin palette recoloring based on upstream palette metadata.
+- Extend palette recoloring to clothing and hair using their respective upstream palette definitions.
 
 ## Licensing
 
