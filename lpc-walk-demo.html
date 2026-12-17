@@ -19,14 +19,14 @@ button:active{transform:translateY(1px)}
 .controls button.active{background:#8b6943;color:#fff4d8;border-color:#f0d8a6}
 .frame{border:3px solid #8b6943;border-radius:12px;overflow:hidden;background:#263d43;box-shadow:0 18px 55px #0008}
 canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:pan-y}
-footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#9eafb3;font-size:12px;padding:8px 3px}
+.inspector{display:none;margin-top:10px;padding:12px;background:#202d36;border:1px solid #8b6943;border-radius:10px}.inspector.open{display:block}.inspector h2{font-size:16px;margin:0 0 8px}.inspector p{margin:0 0 10px}.inspect-row{margin:12px 0}.inspect-row strong{display:block;font-size:13px;margin-bottom:5px;color:#f0d8a6}.strip{display:block;width:100%;height:auto;image-rendering:pixelated;background:#33434a;border:1px solid #64747a} .inspect-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.inspect-tools select{background:#17232b;color:#fff;padding:7px;border:1px solid #8b6943;border-radius:6px}footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#9eafb3;font-size:12px;padding:8px 3px}
 </style>
 </head>
 <body>
 <main>
 <header>
 <div><h1>十名旅人・自由行走測試</h1><p>官方 LPC 組件搭配｜10 位角色同時行走</p></div>
-<button id="toggle" type="button">暫停</button>
+<div style="display:flex;gap:7px;flex-wrap:wrap"><button id="inspectToggle" type="button">素材檢查</button><button id="toggle" type="button">暫停</button></div>
 </header>
 <nav class="controls" aria-label="角色動作">
 <button type="button" data-action="idle">站立</button>
@@ -37,6 +37,7 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#
 <button type="button" data-action="spellcast">施法</button>
 </nav>
 <div class="frame"><canvas id="world" width="960" height="600" aria-label="十名像素角色在城鎮道路上來回行走"></canvas></div>
+<section id="inspector" class="inspector" aria-label="原始動畫素材比較"><h2>原始動畫素材檢查</h2><p>同一角色、同一朝下方向，直接比較 PNG 原始影格。這裡不套用遊戲中的動作效果，也不修改角色素材。</p><div class="inspect-tools"><label for="inspectActor">角色：</label><select id="inspectActor"></select><span id="inspectState" style="font-size:12px;color:#b9c4c9">等待素材載入…</span></div><div class="inspect-row"><strong>站立原始列（row 22）</strong><canvas id="idleStrip" class="strip" width="512" height="64"></canvas></div><div class="inspect-row"><strong>行走原始列（朝下 row 10）</strong><canvas id="walkStrip" class="strip" width="512" height="64"></canvas></div><div class="inspect-row"><strong>跑步原始列（朝下 row 40）</strong><canvas id="runStrip" class="strip" width="512" height="64"></canvas></div></section>
 <footer><span id="status">正在載入 10 名角色…</span><span>每位旅人有獨立速度、方向與起點 · <a href="generated/lpc/CREDITS.csv" style="color:#f0d8a6">素材作者與授權</a></span></footer>
 </main>
 <script>
@@ -45,6 +46,14 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#
   const ctx=canvas.getContext("2d");
   const status=document.getElementById("status");
   const toggle=document.getElementById("toggle");
+  const inspector=document.getElementById("inspector");
+  const inspectSelect=document.getElementById("inspectActor");
+  const inspectState=document.getElementById("inspectState");
+  document.getElementById("inspectToggle").addEventListener("click",function(){inspector.classList.toggle("open");if(inspector.classList.contains("open"))renderInspector();});
+  for(let n=1;n<=10;n++){const option=document.createElement("option");option.value=String(n-1);option.textContent="角色 "+String(n).padStart(2,"0");inspectSelect.appendChild(option);}
+  inspectSelect.addEventListener("change",renderInspector);
+  function renderStrip(canvasId,image,row,frames){const target=document.getElementById(canvasId);const g=target.getContext("2d");g.clearRect(0,0,target.width,target.height);frames.forEach(function(frame,i){g.drawImage(image,frame*64,row*64,64,64,i*64,0,64,64);});}
+  function renderInspector(){const actor=actors[Number(inspectSelect.value)||0];if(!actor||!actor.image.complete||!actor.image.naturalWidth){inspectState.textContent="素材尚未載入";return;}renderStrip("idleStrip",actor.image,22,[0,1,2,3,4,5,6,7]);renderStrip("walkStrip",actor.image,10,[0,1,2,3,4,5,6,7]);renderStrip("runStrip",actor.image,40,[0,1,2,3,4,5,6,7]);inspectState.textContent="已載入｜每格 64 × 64 px｜原始 PNG";}
   const actionButtons=Array.from(document.querySelectorAll("[data-action]"));
   const actionConfigs={
     // Use the fully assembled walk rows for consistent clothing across every frame.
@@ -81,6 +90,7 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#
     });
     image.src="generated/lpc/character-"+id+".png";
     image.onload=function(){
+      if(inspector.classList.contains("open"))renderInspector();
       if(actors.every(function(a){return a.image.complete&&a.image.naturalWidth>0;})){
         status.textContent="10 / 10 位角色已載入，正在行走";
       }
