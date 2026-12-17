@@ -1,27 +1,30 @@
 # LPC Mini Composer
 
-A lightweight Traditional Chinese character composer using a curated subset of the upstream LPC generator's compatible sprite layers. It does not clone the full asset library.
+A lightweight Traditional Chinese LPC character composer using a small curated set of upstream sprite layers. The complete LPC asset library is not copied into this repository: selected PNGs are loaded from a pinned upstream commit.
 
 ## Current prototype
-- 8 selected upstream PNG layers: body, head, two hairstyles, pants, shoes, cloak and chainmail.
-- Reuses layers by category; select a hair style and one of the clothing options.
-- Draws using LPC z-order values.
-- Animates a 64×64 preview from the 4-direction spellcast sheet.
-- Exports the composed transparent PNG sprite sheet (448×256).
-- Mobile-first controls and random composition.
-- Exact author/license/source notes are in `ATTRIBUTION.md`.
+
+- Male body, human head, pants and shoes.
+- Multiple hair choices: afro, cornrows and bob.
+- Clothing choices: chainmail, black Iverness cloak and leather armor.
+- Two-part arming sword (background and foreground layers).
+- Selectable animations: spellcast, walk, idle, run, slash, thrust, hurt, shoot, jump, sit and combat idle.
+- 64×64 animated preview; exports a transparent 448×256 sprite sheet.
+- Random composition and mobile-first controls.
+- Layer draw order follows LPC z-position conventions.
 
 ## Run
-Open `index.html` from a static web host. The browser must allow fetching the pinned raw GitHub image URLs. If canvas export is blocked by cross-origin policy, copy only the selected PNGs into `assets/` and update `assets.json`.
 
-## Known next steps
-- Add a few more compatible hair, clothing, body and weapon layers.
-- Add body/skin palette recoloring based on the upstream palette metadata.
-- Add walk, idle and attack animation rows; the current first prototype uses spellcast only.
-- Validate the final PNG export in a real browser and retain its generated credits.
+Open `index.html` from a static web host. The browser loads selected PNG files from raw.githubusercontent.com at the pinned commit. Canvas export requires those image responses to allow CORS. If export is blocked in a particular host, the selected PNGs can be copied locally and the manifest paths changed.
+
+## Asset scope
+
+This is intentionally a small, reusable starter set rather than a full mirror of LPC. Add new assets only after confirming that they share the same frame layout and direction rows, and that their z-order is compatible with the current layers.
 
 ## Licensing
-LPC assets have different licenses. The upstream project requires crediting authors for non-CC0 art and retaining detailed attribution. Each selected asset is checked against the pinned upstream `CREDITS.csv`; see `ATTRIBUTION.md`. Do not redistribute or publish a generated character without including the applicable asset-specific credits and complying with each license.
+
+LPC assets have different licenses. The upstream project requires crediting authors for non-CC0 art and retaining detailed attribution. The selected asset credits are recorded in `ATTRIBUTION.md`; the authoritative rows are in the pinned upstream `CREDITS.csv`. Do not redistribute or publish a generated character without including applicable credits and complying with each asset's license.
 
 Upstream source: https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
+
 Pinned source commit: `5062450da9533a28e24c80fb5da959af3c225b82`
