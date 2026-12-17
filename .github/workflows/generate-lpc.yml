@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: lpc-character-generation
+  group: lpc-character-generation-sparse
   cancel-in-progress: false
 
 jobs:
@@ -18,31 +18,58 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - name: Checkout repository and official LPC submodule
+      - name: Checkout repository (keep upstream submodule reference)
         uses: actions/checkout@v4
         with:
-          submodules: recursive
           fetch-depth: 0
+
+      - name: Fetch only the official generator code and selected art layers
+        run: |
+          UPSTREAM_SHA=$(git ls-tree HEAD tools/lpc-character-generator | awk '{print $3}')
+          test -n "$UPSTREAM_SHA"
+          git clone --filter=blob:none --no-checkout https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator.git tools/lpc-upstream
+          git -C tools/lpc-upstream sparse-checkout init --no-cone
+          git -C tools/lpc-upstream sparse-checkout set --no-cone \
+            '/*' \
+            '/sources/**' \
+            '/vite/**' \
+            '/scripts/**' \
+            '/public/**' \
+            '/spritesheets/body/bodies/male/**' \
+            '/spritesheets/head/heads/human/male/**' \
+            '/spritesheets/hair/natural/adult/**' \
+            '/spritesheets/torso/jacket/iverness/male/**' \
+            '/spritesheets/legs/pants2/male/**' \
+            '/spritesheets/feet/shoes/revised/male/**' \
+            '/spritesheets/weapon/sword/longsword/**'
+          git -C tools/lpc-upstream checkout "$UPSTREAM_SHA"
+          echo "Using official LPC source commit: $UPSTREAM_SHA"
+          echo "Selected spritesheet folders only; full art library was not downloaded."
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: tools/lpc-character-generator/package-lock.json
+          cache-dependency-path: tools/lpc-upstream/package-lock.json
 
       - name: Install official generator dependencies
-        working-directory: tools/lpc-character-generator
+        working-directory: tools/lpc-upstream
         run: npm ci
 
+      - name: Build official generator metadata and app
+        working-directory: tools/lpc-upstream
+        run: |
+          npm run validate-site-sources
+          npm run build
+
       - name: Install Chromium
-        working-directory: tools/lpc-character-generator
+        working-directory: tools/lpc-upstream
         run: npx playwright install --with-deps chromium
 
-      - name: Build official generator and generate character
-        working-directory: tools/lpc-character-generator
+      - name: Start official generator and export PNG
+        working-directory: tools/lpc-upstream
         run: |
-          npm run build
           npm run dev -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/lpc-vite.log 2>&1 &
           echo $! > /tmp/lpc-vite.pid
           cd ../..
