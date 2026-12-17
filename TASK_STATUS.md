@@ -14,15 +14,16 @@
 - `tools/lpc-auto/generate.mjs` 已改為生成 10 組官方選項組合，變化包含膚色、髮色、外套與褲子配色。
 - 每位角色會輸出獨立完整 spritesheet，另產生 `characters.json`、`generation.txt` 和官方 credits。
 - 腳本會檢查是否產生 10 張圖片，並檢查 SHA-256 至少 8 張不同，避免重複圖冒充不同角色。
-- 新增 `generated/lpc/walk-demo.html`：像素城鎮展示場，讀取 10 張 spritesheet，使用官方 walk west/east 影格讓角色各自來回走動；可暫停/繼續。
-- Demo 已提交：`df7c94abb0d4b33eb93c14482d6bef5e5d5bed38`。
-- 10 角色生成腳本已提交：`24aa66c0b0586666a08f084064a9cee2cd8ca4d1`。
-- GitHub Actions run #14：`50147014981`，目前已通過 sparse checkout、npm ci、官方素材驗證及 Vite build，正在安裝 Chromium；尚未確認 10 張 PNG 是否生成。
+- 新增根目錄 `lpc-walk-demo.html`：像素城鎮展示場，讀取 `generated/lpc/character-01.png` 至 `character-10.png`，使用官方 walk west/east 影格讓角色各自來回走動；可暫停/繼續。
+- Demo 已移至根目錄，避免生成腳本清理 `generated/lpc/` 時刪除展示頁。
+- 10 角色生成腳本提交：`24aa66c0b0586666a08f084064a9cee2cd8ca4d1`。
+- Demo 移動完成：`lpc-walk-demo.html`。
+- GitHub Actions run #14：`50147014981`，已通過 sparse checkout、npm ci、官方素材驗證、Vite build 與 Chromium 安裝，正在執行 10 組角色的瀏覽器生成；尚未確認 10 張 PNG 是否生成。
 
 ## 下一步驗收
-1. 確認 run #14 完成 Chromium 安裝與十張角色 PNG 匯出。
+1. 確認 run #14 完成十張角色 PNG 匯出。
 2. 檢查 10 張 PNG 是否有效、不同，並確認生成檔案提交至 main。
-3. 檢查 `walk-demo.html` 的素材路徑和 walk row 是否正確。
+3. 檢查 `lpc-walk-demo.html` 的素材路徑和 walk row 是否正確。
 4. 若官方 catalog 不接受某些顏色選項，依 log 修正選項，不提前宣稱成功。
 
 ## 注意
