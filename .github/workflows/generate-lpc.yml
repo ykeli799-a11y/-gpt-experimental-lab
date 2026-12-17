@@ -1,5 +1,5 @@
 name: Generate LPC Character
-# Sparse-build fix: include palette_definitions required by official source validation.
+# Sparse-build fix: include only the official source, definitions, and selected art layers.
 
 on:
   workflow_dispatch:
@@ -51,13 +51,19 @@ jobs:
             '/spritesheets/body/bodies/male/**' \
             '/spritesheets/head/heads/human/male/**' \
             '/spritesheets/hair/natural/adult/**' \
+            '/spritesheets/hair/bob/**' \
+            '/spritesheets/hair/braid/**' \
+            '/spritesheets/hair/spiked/**' \
+            '/spritesheets/hair/long/**' \
+            '/spritesheets/hair/plain/**' \
+            '/spritesheets/hair/messy/**' \
             '/spritesheets/torso/jacket/iverness/male/**' \
             '/spritesheets/legs/pants2/male/**' \
             '/spritesheets/feet/shoes/revised/male/**' \
             '/spritesheets/weapon/sword/longsword/**'
           git -C tools/lpc-upstream checkout "$UPSTREAM_SHA"
           echo "Using official LPC source commit: $UPSTREAM_SHA"
-          echo "Selected spritesheet folders only; full art library was not downloaded."
+          echo "Only selected hairstyle and outfit folders are downloaded; full art library is not fetched."
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -112,13 +118,12 @@ jobs:
             echo "No generated files changed."
             exit 0
           fi
-          git commit -m "Generate character with official LPC generator"
-          # Keep the generated files even if another push updates main concurrently.
+          git commit -m "Generate ten LPC walking characters"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git rebase origin/main
             if git push origin HEAD:main; then
-              echo "Generated LPC character committed to main."
+              echo "Generated LPC characters committed to main."
               exit 0
             fi
             echo "Push race; retrying (attempt $attempt)."
