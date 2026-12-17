@@ -14,6 +14,9 @@ h1{font-size:clamp(18px,3vw,26px);margin:0;letter-spacing:.08em}
 p{margin:4px 0 0;color:#b9c4c9;font-size:13px}
 button{border:1px solid #b88b50;background:#3b3027;color:#ffe8bd;padding:9px 14px;border-radius:8px;font-weight:700}
 button:active{transform:translateY(1px)}
+.controls{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.controls button{padding:8px 12px}
+.controls button.active{background:#8b6943;color:#fff4d8;border-color:#f0d8a6}
 .frame{border:3px solid #8b6943;border-radius:12px;overflow:hidden;background:#263d43;box-shadow:0 18px 55px #0008}
 canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:pan-y}
 footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#9eafb3;font-size:12px;padding:8px 3px}
@@ -25,6 +28,14 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#
 <div><h1>十名旅人・自由行走測試</h1><p>官方 LPC 組件搭配｜10 位角色同時行走</p></div>
 <button id="toggle" type="button">暫停</button>
 </header>
+<nav class="controls" aria-label="角色動作">
+<button type="button" data-action="idle">站立</button>
+<button type="button" data-action="walk" class="active">行走</button>
+<button type="button" data-action="run">跑步</button>
+<button type="button" data-action="slash">揮劍</button>
+<button type="button" data-action="hurt">受傷</button>
+<button type="button" data-action="spellcast">施法</button>
+</nav>
 <div class="frame"><canvas id="world" width="960" height="600" aria-label="十名像素角色在城鎮道路上來回行走"></canvas></div>
 <footer><span id="status">正在載入 10 名角色…</span><span>每位旅人有獨立速度、方向與起點 · <a href="generated/lpc/CREDITS.csv" style="color:#f0d8a6">素材作者與授權</a></span></footer>
 </main>
@@ -34,15 +45,32 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#
   const ctx=canvas.getContext("2d");
   const status=document.getElementById("status");
   const toggle=document.getElementById("toggle");
+  const actionButtons=Array.from(document.querySelectorAll("[data-action]"));
+  const actionConfigs={
+    idle:{base:22,cycle:[0,0,1],fps:2,directional:true,moving:false},
+    walk:{base:8,cycle:[1,2,3,4,5,6,7,8],fps:9,directional:true,moving:true},
+    run:{base:38,cycle:[0,1,2,3,4,5,6,7],fps:12,directional:true,moving:true},
+    slash:{base:12,cycle:[0,1,2,3,4,5],fps:10,directional:true,moving:false},
+    hurt:{base:20,cycle:[0,1,2,3,4,5],fps:9,directional:false,moving:false},
+    spellcast:{base:0,cycle:[0,1,2,3,4,5,6],fps:8,directional:true,moving:false}
+  };
+  let currentAction="walk";
+  actionButtons.forEach(function(button){
+    button.addEventListener("click",function(){
+      currentAction=button.dataset.action;
+      actionButtons.forEach(function(item){item.classList.toggle("active",item===button);});
+      status.textContent="目前動作："+button.textContent+"｜10 位角色同步展示";
+    });
+  });
   const actors=[];
   for(let i=0;i<10;i++){
     const id=String(i+1).padStart(2,"0");
     const image=new Image();
     const routes=[
-      {dx:1,dy:0,row:11},  // east: walk row 11
-      {dx:0,dy:1,row:10},  // south: walk row 10
-      {dx:-1,dy:0,row:9},  // west: walk row 9
-      {dx:0,dy:-1,row:8}   // north: walk row 8
+      {dx:1,dy:0,dir:3},   // east / right
+      {dx:0,dy:1,dir:2},   // south / down
+      {dx:-1,dy:0,dir:1},  // west / left
+      {dx:0,dy:-1,dir:0}   // north / up
     ];
     actors.push({
       image:image,x:70+((i*83)%810),y:365+((i*37)%175),
@@ -85,25 +113,27 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#
   }
   function drawActor(actor,index){
     if(!actor.image.complete||!actor.image.naturalWidth)return;
-    // LPC walk cycle has 9 cells, but cell 0 is the standing transition.
-    // Play only the 8 actual walking frames (1..8) to avoid a broken first step.
-    const walkFrame=Math.floor((elapsed*8+actor.phase)%8)+1;
-    // Universal LPC walk animation starts at row 8 and occupies rows 8..11.
-    // Direction order from upstream: up, left, down, right.
-    const row=actor.routes[actor.routeIndex].row;
+    const config=actionConfigs[currentAction];
+    const frameIndex=Math.floor((elapsed*config.fps+actor.phase)%config.cycle.length);
+    const frame=config.cycle[frameIndex];
+    const direction=actor.routes[actor.routeIndex].dir;
+    const row=config.base+(config.directional?direction:0);
     const size=64*actor.scale;
     const drawX=actor.x-size/2,drawY=actor.y-size+8;
     ctx.fillStyle="#25332c55";ctx.beginPath();ctx.ellipse(actor.x,actor.y-4,size*.23,7,0,0,Math.PI*2);ctx.fill();
     ctx.imageSmoothingEnabled=false;
-    ctx.drawImage(actor.image,walkFrame*64,row*64,64,64,drawX,drawY,size,size);
+    ctx.drawImage(actor.image,frame*64,row*64,64,64,drawX,drawY,size,size);
     ctx.fillStyle="#263b36";ctx.font="bold 11px system-ui";ctx.textAlign="center";
     ctx.fillText("旅人 "+String(index+1).padStart(2,"0"),actor.x,actor.y+8);
   }
   function update(dt){
     actors.forEach(function(actor){
+      const config=actionConfigs[currentAction];
+      if(!config.moving)return;
       const route=actor.routes[actor.routeIndex];
-      actor.x+=route.dx*actor.speed*dt;
-      actor.y+=route.dy*actor.speed*dt;
+      const speed=actor.speed*(currentAction==="run"?1.75:1);
+      actor.x+=route.dx*speed*dt;
+      actor.y+=route.dy*speed*dt;
 
       // Turn clockwise at the edge so the sprite always faces its travel direction.
       if(route.dx>0&&actor.x>910){actor.x=910;actor.routeIndex=(actor.routeIndex+1)%4;}
