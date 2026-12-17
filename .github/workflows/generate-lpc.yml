@@ -30,7 +30,11 @@ jobs:
           git clone --filter=blob:none --no-checkout https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator.git tools/lpc-upstream
           git -C tools/lpc-upstream sparse-checkout init --no-cone
           git -C tools/lpc-upstream sparse-checkout set --no-cone \
-            '/*' \
+            '/package.json' \
+            '/package-lock.json' \
+            '/index.html' \
+            '/vite.config.ts' \
+            '/tsconfig.json' \
             '/sources/**' \
             '/vite/**' \
             '/scripts/**' \
