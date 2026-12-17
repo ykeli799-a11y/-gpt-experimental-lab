@@ -1,38 +1,29 @@
-# LPC 自動角色生成進度
+# LPC 自動角色生成與行走展示進度
 
 最後更新：2026-12-18
 
-## 目標
-使用官方 Liberated Pixel Cup Universal LPC Spritesheet Character Generator，自動產生可重複組合的角色 PNG。只抓取必要程式與選定素材，不搬運完整素材庫。
-
 ## 已完成並驗證
-- 官方生成器 Git submodule：`tools/lpc-character-generator/`。
-- GitHub Actions：`.github/workflows/generate-lpc.yml`。
-- Playwright 匯出腳本：`tools/lpc-auto/generate.mjs`。
-- 固定官方上游版本：`5062450da9533a28e24c80fb5da959af3c225b82`。
-- Sparse checkout 僅抓必要程式、定義檔、CSS、public assets 與選定素材。
-- Workflow run #11（`50145430051`）全步驟成功：官方來源驗證、Vite build、Chromium、頁面載入、Canvas 繪製、PNG 匯出、Artifact 上傳及提交。
-- 第一張官方生成角色 PNG 已在 GitHub main 確認存在：
-  - `generated/lpc/lpc-male-adventurer.png`（556,560 bytes）
-  - 尺寸 1536 x 5760，85 renderer draw calls。
-- 同時保存 `generated/lpc/CREDITS.csv` 與 `generated/lpc/generation.txt`。
-- Artifact：`official-lpc-character`，ID `17158049289`。
+- 官方 Universal LPC Generator 固定上游 commit：`5062450da9533a28e24c80fb5da959af3c225b82`。
+- GitHub Actions 已成功完成官方生成器 build、Chromium 啟動、角色頁面繪製、PNG 匯出與提交。
+- 第一張官方角色 spritesheet 已驗證：1536x5760、85 renderer draw calls。
+- 已從官方 generator 定義確認 walk 動畫列：north=7、west=8、south=9、east=10；每格 64x64。
+- 已檢查第一張輸出 PNG，確認有實際角色像素及行走影格。
+- 官方 credits 來源保存在 `generated/lpc/CREDITS.csv`。
 
-## 第二階段：多變體生成（測試中）
-- 更新 `tools/lpc-auto/generate.mjs`，改為依序生成三個髮色版本：
-  1. `lpc-male-adventurer.png`（紫髮）
-  2. `lpc-male-adventurer-brown.png`（棕髮）
-  3. `lpc-male-adventurer-blonde.png`（金髮）
-- 三種變體共用身體、頭部、衣服、褲子、鞋子及長劍，只改官方 hair palette selection。
-- 更新 workflow push paths：修改 `tools/lpc-auto/**` 也會觸發生成。
-- 新 workflow run #13：`50146269469`，commit `4e293c2644c29052429c17b753edf9da41bf1262`，目前已觸發，等待執行結果。
-- Run #12（`50146260117`）是 workflow path 更新時觸發的前一個排程；真正包含三變體腳本的是 run #13。
+## 本次工作：10 名角色行走展示
+- `tools/lpc-auto/generate.mjs` 已改為生成 10 組官方選項組合，變化包含膚色、髮色、外套與褲子配色。
+- 每位角色會輸出獨立完整 spritesheet，另產生 `characters.json`、`generation.txt` 和官方 credits。
+- 腳本會檢查是否產生 10 張圖片，並檢查 SHA-256 至少 8 張不同，避免重複圖冒充不同角色。
+- 新增 `generated/lpc/walk-demo.html`：像素城鎮展示場，讀取 10 張 spritesheet，使用官方 walk west/east 影格讓角色各自來回走動；可暫停/繼續。
+- Demo 已提交：`df7c94abb0d4b33eb93c14482d6bef5e5d5bed38`。
+- 10 角色生成腳本已提交：`24aa66c0b0586666a08f084064a9cee2cd8ca4d1`。
+- GitHub Actions run #14：`50147014981`，目前已通過 sparse checkout、npm ci、官方素材驗證及 Vite build，正在安裝 Chromium；尚未確認 10 張 PNG 是否生成。
 
-## 下一步
-1. 確認 run #13 三張 PNG 都實際產生且非空白。
-2. 若成功，確認三張圖片與 credits 均提交到 main。
-3. 擴充更多髮型、服裝、武器時，先核對官方定義與素材依賴，再只下載需要的目錄。
-4. 最終目標是少量可重複互相組合的角色零件，不搬運整個 10,000 多檔案素材庫。
+## 下一步驗收
+1. 確認 run #14 完成 Chromium 安裝與十張角色 PNG 匯出。
+2. 檢查 10 張 PNG 是否有效、不同，並確認生成檔案提交至 main。
+3. 檢查 `walk-demo.html` 的素材路徑和 walk row 是否正確。
+4. 若官方 catalog 不接受某些顏色選項，依 log 修正選項，不提前宣稱成功。
 
 ## 注意
-已驗證一個完整角色可由官方生成器自動產生。三種髮色批次生成仍在測試，不能提前視為完成。
+目前已驗證一張官方角色 spritesheet 與 walk 影格；十人批次生成及同屏行走頁仍在測試中，尚未驗收完成。
