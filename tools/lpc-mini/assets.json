@@ -21,9 +21,10 @@
       "category": "body",
       "order": 10,
       "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/body/bodies/male/spellcast.png",
-      "author": "依上游 CREDITS.csv",
-      "license": "多重授權，依素材紀錄",
-      "sourcePath": "body/bodies/male/spellcast.png"
+      "author": "bluecarrot16; JaidynReiman; Benjamin K. Smith (BenCreating); Evert; Eliza Wyatt (ElizaWy); TheraHedwig; MuffinElZangano; Durrani; Johannes Sjölund (wulax); Stephen Challener (Redshrike)",
+      "license": "OGA-BY 3.0; CC-BY-SA 3.0; GPL 3.0",
+      "sourcePath": "body/bodies/male/spellcast.png",
+      "creditUrl": "https://opengameart.org/content/lpc-character-bases"
     },
     {
       "id": "pants_orange",
@@ -31,9 +32,10 @@
       "category": "legs",
       "order": 20,
       "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/legs/pants2/male/spellcast.png",
-      "author": "依上游 CREDITS.csv",
-      "license": "多重授權，依素材紀錄",
-      "sourcePath": "legs/pants2/male/spellcast.png"
+      "author": "JaidynReiman; ElizaWy; Bluecarrot16; Johannes Sjölund (wulax); Stephen Challener (Redshrike)",
+      "license": "OGA-BY 3.0; GPL 3.0",
+      "sourcePath": "legs/pants2/male/spellcast.png",
+      "creditUrl": "https://opengameart.org/content/lpc-expanded-pants"
     },
     {
       "id": "cloak_black",
@@ -41,9 +43,10 @@
       "category": "clothes",
       "order": 55,
       "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/torso/jacket/iverness/male/spellcast/black.png",
-      "author": "依上游 CREDITS.csv",
-      "license": "多重授權，依素材紀錄",
-      "sourcePath": "torso/jacket/iverness/male/spellcast/black.png"
+      "author": "bluecarrot16",
+      "license": "CC-BY-SA 3.0; GPL 3.0",
+      "sourcePath": "torso/jacket/iverness/male/spellcast/black.png",
+      "creditUrl": "https://opengameart.org/content/lpc-gentleman"
     },
     {
       "id": "head_human_male",
@@ -51,9 +54,10 @@
       "category": "head",
       "order": 100,
       "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/head/heads/human/male/spellcast.png",
-      "author": "依上游 CREDITS.csv",
-      "license": "多重授權，依素材紀錄",
-      "sourcePath": "head/heads/human/male/spellcast.png"
+      "author": "bluecarrot16; Benjamin K. Smith (BenCreating); Stephen Challener (Redshrike)",
+      "license": "OGA-BY 3.0; CC-BY-SA 3.0; GPL 3.0",
+      "sourcePath": "head/heads/human/male/spellcast.png",
+      "creditUrl": "https://opengameart.org/content/lpc-character-bases"
     }
   ]
 }
