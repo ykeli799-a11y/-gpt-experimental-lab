@@ -73,7 +73,7 @@ async function drawCharacter(){
  const chosen=manifest.layers.filter(x=>selected.get(x.category)===x.id&&(!x.gender||x.gender===gender)&&sourceFor(x,animationName)).sort((a,b)=>a.order-b.order);
  try{
   const loaded=[];
-  for(const item of chosen)loaded.push({item,img:await getImage(sourceFor(item,animationName),item.label+"（"+cfg.label+"）")});
+  for(const item of chosen){let img=await getImage(sourceFor(item,animationName),item.label+"（"+cfg.label+"）");if(item.category==="body"||item.category==="head")img=recolorBody(img);loaded.push({item,img});}
   if(version!==drawVersion)return;
   sheet.width=cfg.width;sheet.height=manifest.canvas.height;sheetCtx.clearRect(0,0,sheet.width,sheet.height);
   for(const x of loaded)sheetCtx.drawImage(x.img,0,0);
