@@ -1,76 +1,100 @@
 "use strict";
-const canvas=document.getElementById("preview");
-const ctx=canvas.getContext("2d");
-const categorySelect=document.getElementById("category");
-const layerList=document.getElementById("layers");
+const sheet=document.getElementById("sheet");
+const preview=document.getElementById("preview");
+const sheetCtx=sheet.getContext("2d");
+const previewCtx=preview.getContext("2d");
+const controls=document.getElementById("controls");
 const statusText=document.getElementById("status");
 const exportButton=document.getElementById("export");
+const randomButton=document.getElementById("randomize");
 let manifest=null;
 const selected=new Map();
 const imageCache=new Map();
+let frame=0;
+let lastFrameTime=0;
 
-async function loadManifest(){
-  try{
-    const response=await fetch("assets.json");
-    if(!response.ok) throw new Error("無法讀取 assets.json");
-    manifest=await response.json();
-    canvas.width=manifest.canvas.width;
-    canvas.height=manifest.canvas.height;
-    const categories=[...new Set(manifest.layers.map(item=>item.category))];
-    for(const category of categories){
-      const option=document.createElement("option");
-      option.value=category;option.textContent=category;
-      categorySelect.append(option);
-    }
-    renderControls();
-    await drawCharacter();
-    statusText.textContent=manifest.layers.length
-      ? "素材清單已載入。選擇圖層即可組合角色。"
-      : "生成器核心已建立；目前素材清單為空，下一步挑選少量相容 LPC PNG 圖層。";
-  }catch(error){statusText.textContent=error.message;}
-}
-function renderControls(){
-  layerList.replaceChildren();
-  const category=categorySelect.value;
-  const groups=new Map();
-  for(const item of manifest.layers){
-    if(category!=="all"&&item.category!==category) continue;
-    if(!groups.has(item.category)) groups.set(item.category,[]);
-    groups.get(item.category).push(item);
-  }
-  for(const [name,items] of groups){
-    const heading=document.createElement("h3");heading.textContent=name;heading.style.fontSize="1rem";layerList.append(heading);
-    for(const item of items){
-      const row=document.createElement("div");row.className="layer";
-      const label=document.createElement("label");
-      const radio=document.createElement("input");radio.type="radio";radio.name="layer-"+name;radio.value=item.id;radio.checked=selected.get(name)===item.id;radio.style.width="auto";radio.style.marginRight="8px";
-      radio.addEventListener("change",async()=>{selected.set(name,item.id);await drawCharacter();renderControls();});
-      label.append(radio,document.createTextNode(item.label));
-      const note=document.createElement("small");note.textContent=[item.author,item.license].filter(Boolean).join(" · ");
-      row.append(label,note);layerList.append(row);
-    }
-  }
-  if(!manifest.layers.length){const p=document.createElement("p");p.className="muted";p.textContent="尚未加入素材。";layerList.append(p);}
-}
 async function getImage(item){
   if(!imageCache.has(item.src)){
     imageCache.set(item.src,new Promise((resolve,reject)=>{
-      const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error("圖片載入失敗："+item.src));img.src=item.src;
+      const img=new Image();
+      img.crossOrigin="anonymous";
+      img.onload=()=>resolve(img);
+      img.onerror=()=>reject(new Error("素材讀取失敗："+item.label));
+      img.src=item.src;
     }));
   }
   return imageCache.get(item.src);
 }
+function drawPreview(){
+  if(!manifest)return;
+  const fw=manifest.canvas.frameWidth,fh=manifest.canvas.frameHeight;
+  previewCtx.clearRect(0,0,fw,fh);
+  previewCtx.drawImage(sheet,frame*fw,manifest.canvas.previewDirectionRow*fh,fw,fh,0,0,fw,fh);
+}
 async function drawCharacter(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if(!manifest)return;
+  sheetCtx.clearRect(0,0,sheet.width,sheet.height);
   const chosen=manifest.layers.filter(item=>selected.get(item.category)===item.id).sort((a,b)=>a.order-b.order);
   try{
-    for(const item of chosen){const img=await getImage(item);ctx.drawImage(img,0,0,canvas.width,canvas.height);}
+    for(const item of chosen){
+      const img=await getImage(item);
+      sheetCtx.drawImage(img,0,0,manifest.canvas.width,manifest.canvas.height);
+    }
     exportButton.disabled=chosen.length===0;
-    statusText.textContent=chosen.length+" 個圖層已組合";
+    statusText.textContent="已組合 "+chosen.length+" 個圖層；素材來源為 LPC 上游。";
+    drawPreview();
+  }catch(error){statusText.textContent=error.message;exportButton.disabled=true;}
+}
+function renderControls(){
+  controls.replaceChildren();
+  const groups=new Map();
+  for(const item of manifest.layers){
+    if(!groups.has(item.category))groups.set(item.category,[]);
+    groups.get(item.category).push(item);
+  }
+  for(const [category,items] of groups){
+    const group=document.createElement("section");group.className="group";
+    const title=document.createElement("h3");title.textContent=category;group.append(title);
+    const select=document.createElement("select");
+    for(const item of items){
+      const option=document.createElement("option");option.value=item.id;option.textContent=item.label;select.append(option);
+    }
+    select.value=selected.get(category)||items[0].id;
+    select.addEventListener("change",async()=>{selected.set(category,select.value);await drawCharacter();});
+    group.append(select);
+    controls.append(group);
+  }
+}
+async function init(){
+  try{
+    const response=await fetch("assets.json");
+    if(!response.ok)throw new Error("無法讀取素材清單");
+    manifest=await response.json();
+    sheet.width=manifest.canvas.width;sheet.height=manifest.canvas.height;
+    preview.width=manifest.canvas.frameWidth;preview.height=manifest.canvas.frameHeight;
+    for(const item of manifest.layers)if(!selected.has(item.category))selected.set(item.category,item.id);
+    renderControls();
+    await drawCharacter();
+    statusText.textContent="第一組 LPC 角色素材已載入。可切換圖層並匯出 PNG。";
   }catch(error){statusText.textContent=error.message;}
 }
-categorySelect.addEventListener("change",renderControls);
+function animate(timestamp){
+  if(timestamp-lastFrameTime>130){frame=(frame+1)%manifest.canvas.frames;lastFrameTime=timestamp;drawPreview();}
+  requestAnimationFrame(animate);
+}
 exportButton.addEventListener("click",()=>{
-  const link=document.createElement("a");link.download="lpc-character.png";link.href=canvas.toDataURL("image/png");link.click();
+  const link=document.createElement("a");link.download="lpc-character-sheet.png";link.href=sheet.toDataURL("image/png");link.click();
 });
-loadManifest();
+randomButton.addEventListener("click",async()=>{
+  for(const [category,items] of groupItems()){
+    const chosen=items[Math.floor(Math.random()*items.length)];
+    selected.set(category,chosen.id);
+  }
+  renderControls();await drawCharacter();
+});
+function groupItems(){
+  const groups=new Map();
+  for(const item of manifest.layers){if(!groups.has(item.category))groups.set(item.category,[]);groups.get(item.category).push(item);}
+  return groups;
+}
+init().then(()=>requestAnimationFrame(animate));
