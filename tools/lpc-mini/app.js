@@ -137,12 +137,13 @@ document.getElementById("preset-male").addEventListener("click",()=>applyPreset(
 document.getElementById("preset-female").addEventListener("click",()=>applyPreset(["body_female","head_female","pants_thin","shoes_thin","armor_leather_female"]));
 randomButton.addEventListener("click",async()=>{
  if(!manifest)return;
- const bodyItems=availableItems("body");selected.set("body",bodyItems[Math.floor(Math.random()*bodyItems.length)].id);
- normalizeSelections();
- for(const category of [...new Set(manifest.layers.map(x=>x.category))]){
-  if(category==="body")continue;
-  const items=availableItems(category);if(items.length)selected.set(category,items[Math.floor(Math.random()*items.length)].id);
- }
- normalizeSelections();renderControls();await drawCharacter();
+ const female=Math.random()<0.5;
+ const preset=female?["body_female","head_female","pants_thin","shoes_thin"]:["body_male","head_human_male","pants_orange","shoes_revised"];
+ applyPreset(preset);
+ const hair=manifest.layers.filter(x=>x.category==="hair");
+ if(hair.length)selected.set("hair",hair[Math.floor(Math.random()*hair.length)].id);
+ const clothes=manifest.layers.filter(x=>x.category==="clothes"&&(female?x.id.endsWith("_female"):!x.id.endsWith("_female")&&x.id!=="cloak_black"));
+ if(clothes.length)selected.set("clothes",clothes[Math.floor(Math.random()*clothes.length)].id);
+ renderControls();await drawCharacter();
 });
 init().then(()=>requestAnimationFrame(animate));
