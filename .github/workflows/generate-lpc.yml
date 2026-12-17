@@ -40,6 +40,7 @@ jobs:
             '/vite/**' \
             '/scripts/**' \
             '/public/**' \
+            '/palette_definitions/**' \
             '/spritesheets/body/bodies/male/**' \
             '/spritesheets/head/heads/human/male/**' \
             '/spritesheets/hair/natural/adult/**' \
@@ -88,6 +89,13 @@ jobs:
           fi
           node tools/lpc-auto/generate.mjs
 
+      - name: Upload generated PNG as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-lpc-character
+          path: generated/lpc/
+          if-no-files-found: error
+
       - name: Commit generated character and credits
         run: |
           git config user.name "github-actions[bot]"
@@ -95,14 +103,8 @@ jobs:
           git add generated/lpc/
           if git diff --cached --quiet; then
             echo "No generated files changed."
-          else
-            git commit -m "Generate first character with official LPC generator"
-            git push
+            exit 0
           fi
-
-      - name: Upload generated PNG as workflow artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: official-lpc-character
-          path: generated/lpc/
-          if-no-files-found: error
+          git commit -m "Generate character with official LPC generator"
+          git pull --rebase origin main
+          git push
