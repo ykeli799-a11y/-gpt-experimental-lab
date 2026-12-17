@@ -41,7 +41,10 @@ jobs:
             '/vite/**' \
             '/scripts/**' \
             '/public/**' \
+            '/palette_definitions' \
             '/palette_definitions/**' \
+            '/sheet_definitions' \
+            '/sheet_definitions/**' \
             '/spritesheets/body/bodies/male/**' \
             '/spritesheets/head/heads/human/male/**' \
             '/spritesheets/hair/natural/adult/**' \
