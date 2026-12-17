@@ -107,5 +107,17 @@ jobs:
             exit 0
           fi
           git commit -m "Generate character with official LPC generator"
-          git pull --rebase origin main
-          git push
+          # Keep the generated files even if another push updates main concurrently.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              echo "Generated LPC character committed to main."
+              exit 0
+            fi
+            echo "Push race; retrying (attempt $attempt)."
+            git rebase --abort || true
+            sleep 2
+          done
+          echo "Could not push generated files after five attempts."
+          exit 1
