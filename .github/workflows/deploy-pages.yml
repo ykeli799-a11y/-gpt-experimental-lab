@@ -1,0 +1,50 @@
+name: Deploy LPC Lab to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "lpc-walk-demo.html"
+      - "generated/lpc/**"
+      - "tools/lpc-mini/**"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare site
+        run: |
+          mkdir -p _site/generated/lpc _site/tools/lpc-mini
+          cp index.html lpc-walk-demo.html _site/
+          cp generated/lpc/*.png generated/lpc/*.json generated/lpc/*.txt generated/lpc/CREDITS.csv _site/generated/lpc/
+          cp tools/lpc-mini/* _site/tools/lpc-mini/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
