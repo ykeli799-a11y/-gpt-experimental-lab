@@ -13,7 +13,7 @@ function sourceFor(item,name){
 async function getImage(src,label){
  if(!imageCache.has(src))imageCache.set(src,new Promise((resolve,reject)=>{
   const img=new Image();img.crossOrigin="anonymous";
-  img.onload=()=>resolve(img);img.onerror=()=>reject(new Error("素材讀取失敗："+label));img.src=src;
+  img.onload=()=>resolve(img);img.onerror=()=>{imageCache.delete(src);reject(new Error("素材讀取失敗："+label));};img.src=src;
  }));
  return imageCache.get(src);
 }
