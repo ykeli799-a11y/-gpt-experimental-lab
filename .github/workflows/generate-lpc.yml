@@ -1,0 +1,80 @@
+name: Generate LPC Character
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/generate-lpc.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lpc-character-generation
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository and official LPC submodule
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: tools/lpc-character-generator/package-lock.json
+
+      - name: Install official generator dependencies
+        working-directory: tools/lpc-character-generator
+        run: npm ci
+
+      - name: Install Chromium
+        working-directory: tools/lpc-character-generator
+        run: npx playwright install --with-deps chromium
+
+      - name: Build official generator and generate character
+        working-directory: tools/lpc-character-generator
+        run: |
+          npm run build
+          cd ../..
+          npm run dev -- --host 127.0.0.1 > /tmp/lpc-vite.log 2>&1 &
+          echo $! > /tmp/lpc-vite.pid
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
+            if curl -fsS http://127.0.0.1:5173/ >/dev/null; then
+              sed -i 's/4173/5173/g' tools/lpc-auto/generate.mjs
+              break
+            fi
+            sleep 2
+          done
+          if ! curl -fsS http://127.0.0.1:5173/ >/dev/null; then
+            cat /tmp/lpc-vite.log
+            exit 1
+          fi
+          node tools/lpc-auto/generate.mjs
+
+      - name: Commit generated character and credits
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add generated/lpc/
+          if git diff --cached --quiet; then
+            echo "No generated files changed."
+          else
+            git commit -m "Generate first character with official LPC generator"
+            git push
+          fi
+
+      - name: Upload generated PNG as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: official-lpc-character
+          path: generated/lpc/
+          if-no-files-found: error
