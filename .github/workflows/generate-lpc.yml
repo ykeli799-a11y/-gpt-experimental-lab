@@ -56,7 +56,7 @@ jobs:
             '/spritesheets/hair/spiked/**' \
             '/spritesheets/hair/long/**' \
             '/spritesheets/hair/plain/**' \
-            '/spritesheets/hair/messy/**' \
+            '/spritesheets/hair/cowlick/**' \
             '/spritesheets/torso/jacket/iverness/male/**' \
             '/spritesheets/legs/pants2/male/**' \
             '/spritesheets/feet/shoes/revised/male/**' \
