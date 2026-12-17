@@ -14,7 +14,7 @@ The prototype uses a curated set of LPC sprites from the pinned upstream commit.
 | Afro hair | `hair/afro/adult/spellcast.png` | bluecarrot16 | CC0 | https://opengameart.org/content/lpc-hair |
 | Cornrows hair | `hair/cornrows/adult/spellcast.png` | ElizaWy; bluecarrot16 | CC0 | https://opengameart.org/content/lpc-hair |
 | Bob hair | `hair/bob/adult/spellcast.png` | ElizaWy; bluecarrot16 | CC0 | https://opengameart.org/content/lpc-hair |
-| Arming sword background and foreground | `weapon/sword/arming/universal/{bg,fg}/idle.png` | ElizaWy; JaidynReiman | OGA-BY 3.0 | https://github.com/ElizaWy/LPC/tree/main/Characters/Props/Sword%2001%20-%20Arming%20Sword |
+| Arming sword background and foreground | `weapon/sword/arming/universal/idle/{bg,fg}.png` | ElizaWy; JaidynReiman | OGA-BY 3.0 | https://github.com/ElizaWy/LPC/tree/main/Characters/Props/Sword%2001%20-%20Arming%20Sword |
 
 Upstream source: https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
 
