@@ -188,10 +188,7 @@
       "license": "OGA-BY 3.0",
       "sourcePath": "weapon/sword/arming/universal/idle/bg.png",
       "animations": [
-        "spellcast",
-        "walk",
-        "idle",
-        "slash"
+        "idle"
       ]
     },
     {
@@ -204,10 +201,7 @@
       "license": "OGA-BY 3.0",
       "sourcePath": "weapon/sword/arming/universal/idle/fg.png",
       "animations": [
-        "spellcast",
-        "walk",
-        "idle",
-        "slash"
+        "idle"
       ]
     }
   ],
