@@ -1,0 +1,162 @@
+[
+  {
+    "id": "01",
+    "filename": "character-01.png",
+    "selection": {
+      "id": "01",
+      "skin": "light",
+      "hair": "violet",
+      "coat": "black",
+      "pants": "orange"
+    },
+    "selectionHash": "sex=male&body=Body_Color_light&head=Human_Male_light&hair=Natural_violet&jacket=Iverness_cloak_black&legs=Long_Pants_orange&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "width": 1536,
+    "height": 5760,
+    "drawCalls": 85,
+    "sha256": "471cfe505d01b26ea242a71b10d1637651508e3ccbae19e4354bbd355f6a7395"
+  },
+  {
+    "id": "02",
+    "filename": "character-02.png",
+    "selection": {
+      "id": "02",
+      "skin": "medium",
+      "hair": "black",
+      "coat": "blue",
+      "pants": "navy"
+    },
+    "selectionHash": "sex=male&body=Body_Color_medium&head=Human_Male_medium&hair=Natural_black&jacket=Iverness_cloak_blue&legs=Long_Pants_navy&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "width": 1536,
+    "height": 5760,
+    "drawCalls": 49,
+    "sha256": "107ce6326e038b6686dede4df27fbd2ed2ed7a3825615146926985dd3df24fd4"
+  },
+  {
+    "id": "03",
+    "filename": "character-03.png",
+    "selection": {
+      "id": "03",
+      "skin": "dark",
+      "hair": "brown",
+      "coat": "forest",
+      "pants": "tan"
+    },
+    "selectionHash": "sex=male&body=Body_Color_dark&head=Human_Male_dark&hair=Natural_brown&jacket=Iverness_cloak_forest&legs=Long_Pants_tan&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "width": 1536,
+    "height": 5760,
+    "drawCalls": 34,
+    "sha256": "c8275ca27d7af041a08538ce3cdad002089995169640598bc21769bb75cbaefc"
+  },
+  {
+    "id": "04",
+    "filename": "character-04.png",
+    "selection": {
+      "id": "04",
+      "skin": "light",
+      "hair": "red",
+      "coat": "maroon",
+      "pants": "gray"
+    },
+    "selectionHash": "sex=male&body=Body_Color_light&head=Human_Male_light&hair=Natural_red&jacket=Iverness_cloak_maroon&legs=Long_Pants_gray&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "width": 1536,
+    "height": 5760,
+    "drawCalls": 79,
+    "sha256": "52b0eada370ec3c29d9c0a42e3c9c267be17334fdfe944454763f4dcbdd556c8"
+  },
+  {
+    "id": "05",
+    "filename": "character-05.png",
+    "selection": {
+      "id": "05",
+      "skin": "medium",
+      "hair": "blue",
+      "coat": "charcoal",
+      "pants": "green"
+    },
+    "selectionHash": "sex=male&body=Body_Color_medium&head=Human_Male_medium&hair=Natural_blue&jacket=Iverness_cloak_charcoal&legs=Long_Pants_green&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "width": 1536,
+    "height": 5760,
+    "drawCalls": 49,
+    "sha256": "ef848b6e49fe9b149b102b584ba4ad5bc37ce04c7c67c552b6838d208cf0ff42"
+  },
+  {
+    "id": "06",
+    "filename": "character-06.png",
+    "selection": {
+      "id": "06",
+      "skin": "dark",
+      "hair": "white",
+      "coat": "teal",
+      "pants": "bluegray"
+    },
+    "selectionHash": "sex=male&body=Body_Color_dark&head=Human_Male_dark&hair=Natural_white&jacket=Iverness_cloak_teal&legs=Long_Pants_bluegray&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "width": 1536,
+    "height": 5760,
+    "drawCalls": 49,
+    "sha256": "0141e66d9737ee45a49de259fef5884452522779b822de327a72a1a9cde50910"
+  },
+  {
+    "id": "07",
+    "filename": "character-07.png",
+    "selection": {
+      "id": "07",
+      "skin": "light",
+      "hair": "orange",
+      "coat": "brown",
+      "pants": "red"
+    },
+    "selectionHash": "sex=male&body=Body_Color_light&head=Human_Male_light&hair=Natural_orange&jacket=Iverness_cloak_brown&legs=Long_Pants_red&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "width": 1536,
+    "height": 5760,
+    "drawCalls": 79,
+    "sha256": "bce2c56266498894d26ba579c9747b9fe759a040b4f5249962d845285771bbd4"
+  },
+  {
+    "id": "08",
+    "filename": "character-08.png",
+    "selection": {
+      "id": "08",
+      "skin": "medium",
+      "hair": "purple",
+      "coat": "purple",
+      "pants": "black"
+    },
+    "selectionHash": "sex=male&body=Body_Color_medium&head=Human_Male_medium&hair=Natural_purple&jacket=Iverness_cloak_purple&legs=Long_Pants_black&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "width": 1536,
+    "height": 5760,
+    "drawCalls": 49,
+    "sha256": "88edf45ac47f1f6868aaba0a6fdc471dd44314de48dacaecd6759c3ee2123aa7"
+  },
+  {
+    "id": "09",
+    "filename": "character-09.png",
+    "selection": {
+      "id": "09",
+      "skin": "dark",
+      "hair": "gray",
+      "coat": "bluegray",
+      "pants": "yellow"
+    },
+    "selectionHash": "sex=male&body=Body_Color_dark&head=Human_Male_dark&hair=Natural_gray&jacket=Iverness_cloak_bluegray&legs=Long_Pants_yellow&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "width": 1536,
+    "height": 5760,
+    "drawCalls": 49,
+    "sha256": "f6c0c510da619f3c8bb849ceb6dd76144b3679d91d8288696e24af09c5ba9543"
+  },
+  {
+    "id": "10",
+    "filename": "character-10.png",
+    "selection": {
+      "id": "10",
+      "skin": "light",
+      "hair": "yellow",
+      "coat": "green",
+      "pants": "purple"
+    },
+    "selectionHash": "sex=male&body=Body_Color_light&head=Human_Male_light&hair=Natural_yellow&jacket=Iverness_cloak_green&legs=Long_Pants_purple&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "width": 1536,
+    "height": 5760,
+    "drawCalls": 64,
+    "sha256": "1b24285489bfa33b3359c85e59f5281a12648f2e4edd375c839794c9dc3934d3"
+  }
+]
