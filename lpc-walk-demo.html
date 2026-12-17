@@ -47,10 +47,10 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#
   const toggle=document.getElementById("toggle");
   const actionButtons=Array.from(document.querySelectorAll("[data-action]"));
   const actionConfigs={
-    // Keep idle and run on the same fully assembled walk rows so outfit layers stay consistent.
-    idle:{base:8,cycle:[1],fps:1,directional:true,moving:false},
+    // Use each LPC animation's own official sprite-sheet rows and frame cycle.
+    idle:{base:22,cycle:[0,0,1],fps:2,directional:true,moving:false},
     walk:{base:8,cycle:[1,2,3,4,5,6,7,8],fps:9,directional:true,moving:true},
-    run:{base:8,cycle:[1,2,3,4,5,6,7,8],fps:14,directional:true,moving:true},
+    run:{base:38,cycle:[0,1,2,3,4,5,6,7],fps:12,directional:true,moving:true},
     slash:{base:12,cycle:[0,1,2,3,4,5],fps:10,directional:true,moving:false},
     hurt:{base:20,cycle:[0,1,2,3,4,5],fps:9,directional:false,moving:false},
     spellcast:{base:0,cycle:[0,1,2,3,4,5,6],fps:8,directional:true,moving:false}
