@@ -24,7 +24,7 @@ function drawPreview(){
  previewCtx.drawImage(sheet,currentFrame()*fw,manifest.canvas.previewDirectionRow*fh,fw,fh,0,0,fw,fh);
 }
 async function drawCharacter(){
- if(!manifest||drawing)return;drawing=true;const version=++drawVersion;exportButton.disabled=true;
+ if(!manifest)return;const version=++drawVersion;drawing=true;exportButton.disabled=true;
  const cfg=manifest.animations[animationName];
  const chosen=manifest.layers.filter(x=>selected.get(x.category)===x.id&&sourceFor(x,animationName)).sort((a,b)=>a.order-b.order);
  try{
@@ -38,7 +38,7 @@ async function drawCharacter(){
   statusText.textContent="已載入 "+loaded.length+" 個圖層｜"+cfg.label+"動畫"+(skipped?"（略過 "+skipped+" 個不支援此動畫的圖層）":"");
   cyclePosition=0;drawPreview();
  }catch(e){statusText.textContent=e.message+"。請確認網路連線或上游素材路徑。";exportButton.disabled=true;}
- finally{drawing=false;}
+ finally{if(version===drawVersion)drawing=false;}
 }
 function renderControls(){
  controls.replaceChildren();const groups=new Map();
