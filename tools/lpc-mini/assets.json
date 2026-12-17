@@ -24,7 +24,13 @@
       "author": "bluecarrot16; JaidynReiman; Benjamin K. Smith (BenCreating); Evert; Eliza Wyatt (ElizaWy); TheraHedwig; MuffinElZangano; Durrani; Johannes Sjölund (wulax); Stephen Challener (Redshrike)",
       "license": "OGA-BY 3.0; CC-BY-SA 3.0; GPL 3.0",
       "sourcePath": "body/bodies/male/spellcast.png",
-      "creditUrl": "https://opengameart.org/content/lpc-character-bases"
+      "creditUrl": "https://opengameart.org/content/lpc-character-bases",
+      "animations": [
+        "spellcast",
+        "walk",
+        "idle",
+        "slash"
+      ]
     },
     {
       "id": "pants_orange",
@@ -35,7 +41,13 @@
       "author": "JaidynReiman; ElizaWy; Bluecarrot16; Johannes Sjölund (wulax); Stephen Challener (Redshrike)",
       "license": "OGA-BY 3.0; GPL 3.0",
       "sourcePath": "legs/pants2/male/spellcast.png",
-      "creditUrl": "https://opengameart.org/content/lpc-expanded-pants"
+      "creditUrl": "https://opengameart.org/content/lpc-expanded-pants",
+      "animations": [
+        "spellcast",
+        "walk",
+        "idle",
+        "slash"
+      ]
     },
     {
       "id": "cloak_black",
@@ -46,7 +58,12 @@
       "author": "bluecarrot16",
       "license": "CC-BY-SA 3.0; GPL 3.0",
       "sourcePath": "torso/jacket/iverness/male/spellcast/black.png",
-      "creditUrl": "https://opengameart.org/content/lpc-gentleman"
+      "creditUrl": "https://opengameart.org/content/lpc-gentleman",
+      "animations": [
+        "spellcast",
+        "walk",
+        "slash"
+      ]
     },
     {
       "id": "head_human_male",
@@ -57,7 +74,13 @@
       "author": "bluecarrot16; Benjamin K. Smith (BenCreating); Stephen Challener (Redshrike)",
       "license": "OGA-BY 3.0; CC-BY-SA 3.0; GPL 3.0",
       "sourcePath": "head/heads/human/male/spellcast.png",
-      "creditUrl": "https://opengameart.org/content/lpc-character-bases"
+      "creditUrl": "https://opengameart.org/content/lpc-character-bases",
+      "animations": [
+        "spellcast",
+        "walk",
+        "idle",
+        "slash"
+      ]
     },
     {
       "id": "shoes_revised",
@@ -67,7 +90,13 @@
       "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/feet/shoes/revised/male/spellcast.png",
       "author": "JaidynReiman; ElizaWy; Bluecarrot16; Stephen Challener (Redshrike); Johannes Sjölund (wulax)",
       "license": "OGA-BY 3.0; GPL 3.0",
-      "sourcePath": "feet/shoes/revised/male/spellcast.png"
+      "sourcePath": "feet/shoes/revised/male/spellcast.png",
+      "animations": [
+        "spellcast",
+        "walk",
+        "idle",
+        "slash"
+      ]
     },
     {
       "id": "chainmail",
@@ -77,7 +106,13 @@
       "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/torso/chainmail/male/spellcast.png",
       "author": "Johannes Sjölund (wulax); Napsio (Vitruvian Studio); JaidynReiman",
       "license": "OGA-BY 3.0; CC-BY-SA 3.0; GPL 3.0",
-      "sourcePath": "torso/chainmail/male/spellcast.png"
+      "sourcePath": "torso/chainmail/male/spellcast.png",
+      "animations": [
+        "spellcast",
+        "walk",
+        "idle",
+        "slash"
+      ]
     },
     {
       "id": "hair_afro",
@@ -87,7 +122,13 @@
       "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/hair/afro/adult/spellcast.png",
       "author": "bluecarrot16",
       "license": "CC0",
-      "sourcePath": "hair/afro/adult/spellcast.png"
+      "sourcePath": "hair/afro/adult/spellcast.png",
+      "animations": [
+        "spellcast",
+        "walk",
+        "idle",
+        "slash"
+      ]
     },
     {
       "id": "hair_cornrows",
@@ -97,7 +138,13 @@
       "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/hair/cornrows/adult/spellcast.png",
       "author": "ElizaWy; bluecarrot16",
       "license": "CC0",
-      "sourcePath": "hair/cornrows/adult/spellcast.png"
+      "sourcePath": "hair/cornrows/adult/spellcast.png",
+      "animations": [
+        "spellcast",
+        "walk",
+        "idle",
+        "slash"
+      ]
     },
     {
       "id": "hair_bob",
@@ -107,7 +154,13 @@
       "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/hair/bob/adult/spellcast.png",
       "author": "ElizaWy; bluecarrot16",
       "license": "CC0",
-      "sourcePath": "hair/bob/adult/spellcast.png"
+      "sourcePath": "hair/bob/adult/spellcast.png",
+      "animations": [
+        "spellcast",
+        "walk",
+        "idle",
+        "slash"
+      ]
     },
     {
       "id": "armor_leather",
@@ -117,7 +170,13 @@
       "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/torso/armour/leather/male/spellcast.png",
       "author": "Michael Whitlock; Matthew Krohn; Johannes Sjölund; bluecarrot16; JaidynReiman",
       "license": "OGA-BY 3.0; CC-BY-SA 3.0; GPL 3.0",
-      "sourcePath": "torso/armour/leather/male/spellcast.png"
+      "sourcePath": "torso/armour/leather/male/spellcast.png",
+      "animations": [
+        "spellcast",
+        "walk",
+        "idle",
+        "slash"
+      ]
     },
     {
       "id": "sword_bg",
@@ -127,7 +186,13 @@
       "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/weapon/sword/arming/universal/idle/bg.png",
       "author": "ElizaWy; JaidynReiman",
       "license": "OGA-BY 3.0",
-      "sourcePath": "weapon/sword/arming/universal/idle/bg.png"
+      "sourcePath": "weapon/sword/arming/universal/idle/bg.png",
+      "animations": [
+        "spellcast",
+        "walk",
+        "idle",
+        "slash"
+      ]
     },
     {
       "id": "sword_fg",
@@ -137,21 +202,72 @@
       "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/weapon/sword/arming/universal/idle/fg.png",
       "author": "ElizaWy; JaidynReiman",
       "license": "OGA-BY 3.0",
-      "sourcePath": "weapon/sword/arming/universal/idle/fg.png"
+      "sourcePath": "weapon/sword/arming/universal/idle/fg.png",
+      "animations": [
+        "spellcast",
+        "walk",
+        "idle",
+        "slash"
+      ]
     }
   ],
-  "animations": [
-    "spellcast",
-    "walk",
-    "idle",
-    "run",
-    "slash",
-    "thrust",
-    "hurt",
-    "shoot",
-    "jump",
-    "sit",
-    "combat_idle"
-  ],
+  "animations": {
+    "spellcast": {
+      "label": "施法",
+      "width": 448,
+      "frames": 7,
+      "cycle": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "speed": 130
+    },
+    "walk": {
+      "label": "走路",
+      "width": 576,
+      "frames": 9,
+      "cycle": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "speed": 100
+    },
+    "idle": {
+      "label": "待機",
+      "width": 128,
+      "frames": 2,
+      "cycle": [
+        0,
+        0,
+        1
+      ],
+      "speed": 260
+    },
+    "slash": {
+      "label": "揮砍",
+      "width": 384,
+      "frames": 6,
+      "cycle": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "speed": 110
+    }
+  },
   "defaultAnimation": "spellcast"
 }
