@@ -1,29 +1,41 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LPC Mini Composer</title>
 <style>
-:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#171b24;color:#edf1f7}
-*{box-sizing:border-box}body{margin:0;padding:18px;max-width:980px;margin:auto}
-h1{font-size:1.35rem;margin:0 0 6px}.muted{color:#aab4c4;font-size:.9rem}
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);gap:16px;margin-top:18px}
-.panel{background:#222a36;border:1px solid #384455;border-radius:12px;padding:14px}
-canvas{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain;background:repeating-conic-gradient(#303846 0% 25%,#252d38 0% 50%) 50%/24px 24px;border-radius:8px;image-rendering:pixelated}
-label{display:block;margin:12px 0 5px;font-size:.9rem}select,input,button{width:100%;padding:10px;border-radius:8px;border:1px solid #526176;background:#151b24;color:#fff}
-button{cursor:pointer;background:#3b68a8;border:0;font-weight:650;margin-top:10px}button:disabled{opacity:.45;cursor:not-allowed}
-.layer{padding:8px 0;border-bottom:1px solid #384455}.layer small{display:block;color:#aab4c4}
-@media(max-width:680px){main{grid-template-columns:1fr}body{padding:12px}}
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#151a22;color:#eef2f8}
+*{box-sizing:border-box}body{margin:0;padding:16px;max-width:900px;margin-inline:auto}
+h1{font-size:1.35rem;margin:0 0 5px}.muted{color:#aab6c7;font-size:.9rem}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:14px;margin-top:16px}
+.panel{background:#222b38;border:1px solid #3a4759;border-radius:13px;padding:14px}
+.preview-wrap{display:grid;place-items:center;min-height:260px;background:repeating-conic-gradient(#303a49 0% 25%,#252e3b 0% 50%) 50%/24px 24px;border-radius:10px}
+#preview{width:256px;height:256px;image-rendering:pixelated;image-rendering:crisp-edges}
+#sheet{display:none}
+button,select{width:100%;padding:11px;border-radius:8px;border:1px solid #526176;background:#151d28;color:#fff}
+button{background:#3d6da9;border:0;font-weight:650;margin-top:9px;cursor:pointer}
+button:disabled{opacity:.45}
+.group{padding:8px 0;border-bottom:1px solid #3a4759}.group h3{font-size:.9rem;margin:0 0 6px;text-transform:capitalize}
+.note{font-size:.78rem;color:#aab6c7;line-height:1.5;margin-top:12px}
+@media(max-width:650px){body{padding:11px}main{grid-template-columns:1fr}#preview{width:224px;height:224px}}
 </style>
 </head>
 <body>
 <h1>LPC Mini Composer</h1>
-<div class="muted">精簡版 LPC 圖層組合器｜只載入精選素材，不複製整套素材庫</div>
+<div class="muted">精選素材組合器｜以 LPC 原始圖層為素材，不搬整套素材庫</div>
 <main>
-<section class="panel"><canvas id="preview" width="832" height="832"></canvas><button id="export" disabled>匯出透明 PNG</button><p id="status" class="muted">正在載入素材清單…</p></section>
-<aside class="panel"><label for="category">素材分類</label><select id="category"><option value="all">全部</option></select><div id="layers"></div><p class="muted">素材加入後會顯示在這裡。各圖層必須使用相同畫布尺寸與對齊基準。</p></aside>
+<section class="panel">
+<div class="preview-wrap"><canvas id="preview" width="64" height="64"></canvas></div>
+<canvas id="sheet" width="448" height="256"></canvas>
+<button id="export" disabled>匯出完整 PNG Sprite Sheet</button>
+<button id="randomize">隨機組合角色</button>
+<p id="status" class="muted">載入中…</p>
+</section>
+<aside class="panel">
+<strong>角色零件</strong>
+<div id="controls"></div>
+<p class="note">目前先接入一組可驗證的男性 LPC 素材與四方向施法動畫。後續會增加髮型、鞋子、不同服裝及武器，並依各素材授權附上作者資訊。</p>
+</aside>
 </main>
 <script src="app.js"></script>
-</body>
-</html>
+</body></html>
