@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>LPC 十名隨機旅人行走測試</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#111827;color:#f4ead7;display:grid;place-items:center;padding:12px}
+main{width:min(100%,1100px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 2px 10px}
+h1{font-size:clamp(18px,3vw,26px);margin:0;letter-spacing:.08em}
+p{margin:4px 0 0;color:#b9c4c9;font-size:13px}
+button{border:1px solid #b88b50;background:#3b3027;color:#ffe8bd;padding:9px 14px;border-radius:8px;font-weight:700}
+button:active{transform:translateY(1px)}
+.frame{border:3px solid #8b6943;border-radius:12px;overflow:hidden;background:#263d43;box-shadow:0 18px 55px #0008}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:pan-y}
+footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#9eafb3;font-size:12px;padding:8px 3px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>十名旅人・自由行走測試</h1><p>官方 LPC 組件搭配｜10 位角色同時行走</p></div>
+<button id="toggle" type="button">暫停</button>
+</header>
+<div class="frame"><canvas id="world" width="960" height="600" aria-label="十名像素角色在城鎮道路上來回行走"></canvas></div>
+<footer><span id="status">正在載入 10 名角色…</span><span>每位旅人有獨立速度、方向與起點</span></footer>
+</main>
+<script>
+(function(){
+  const canvas=document.getElementById("world");
+  const ctx=canvas.getContext("2d");
+  const status=document.getElementById("status");
+  const toggle=document.getElementById("toggle");
+  const actors=[];
+  for(let i=0;i<10;i++){
+    const id=String(i+1).padStart(2,"0");
+    const image=new Image();
+    actors.push({image:image,x:45+((i*97)%850),y:365+(i%5)*35,speed:32+(i%4)*13,direction:i%2===0?1:-1,phase:i*0.73,scale:1.7+(i%3)*0.12});
+    image.src="generated/lpc/character-"+id+".png";
+    image.onload=function(){
+      if(actors.every(function(a){return a.image.complete&&a.image.naturalWidth>0;})){
+        status.textContent="10 / 10 位角色已載入，正在行走";
+      }
+    };
+    image.onerror=function(){status.textContent="角色素材載入失敗，請確認 PNG 已生成。";};
+  }
+  let running=true,last=0,elapsed=0;
+  function background(){
+    ctx.fillStyle="#9cc5c0";ctx.fillRect(0,0,960,600);
+    ctx.fillStyle="#769b83";ctx.fillRect(0,150,960,140);
+    for(let i=0;i<12;i++){
+      const x=i*88-18;
+      ctx.fillStyle=i%2?"#496b58":"#55785f";ctx.fillRect(x,170+(i%3)*16,74,95);
+      ctx.fillStyle="#d7bd8d";ctx.fillRect(x+13,190+(i%3)*16,48,58);
+      ctx.fillStyle="#6d4c3c";ctx.fillRect(x+8,178+(i%3)*16,58,13);
+      ctx.fillStyle="#8f6744";ctx.fillRect(x+32,218+(i%3)*16,13,30);
+      ctx.fillStyle="#d6d09d";ctx.fillRect(x+17,199+(i%3)*16,10,13);ctx.fillRect(x+48,199+(i%3)*16,10,13);
+    }
+    ctx.fillStyle="#526e57";ctx.fillRect(0,280,960,320);
+    ctx.fillStyle="#b99a6b";ctx.fillRect(0,318,960,250);
+    ctx.fillStyle="#d2b789";ctx.fillRect(0,328,960,230);
+    for(let y=335;y<575;y+=30){
+      ctx.fillStyle="#a98a61";ctx.fillRect(0,y,960,2);
+      for(let x=(y%60?18:60);x<960;x+=96){ctx.fillRect(x,y,2,30);}
+    }
+    ctx.fillStyle="#6b8b5e";
+    for(let i=0;i<22;i++){const x=(i*53+17)%960;ctx.fillRect(x,290+(i%3)*8,18,12);ctx.fillRect(x+4,282+(i%3)*8,10,10);}
+    ctx.fillStyle="#6e4b35";ctx.fillRect(30,250,5,60);ctx.fillRect(22,250,22,19);
+    ctx.fillStyle="#f0d8a6";ctx.font="bold 12px system-ui";ctx.fillText("旅人集會所",20,263);
+    ctx.fillStyle="#f1e1bf";ctx.font="bold 15px system-ui";ctx.fillText("LPC WALKING TOWN",18,32);
+    ctx.fillStyle="#36534c";ctx.font="12px system-ui";ctx.fillText("10 UNIQUE ADVENTURERS",18,51);
+  }
+  function drawActor(actor,index){
+    if(!actor.image.complete||!actor.image.naturalWidth)return;
+    const frame=Math.floor((elapsed*8+actor.phase)%9);
+    const row=actor.direction>0?10:8;
+    const size=64*actor.scale;
+    const drawX=actor.x-size/2,drawY=actor.y-size+8;
+    ctx.fillStyle="#25332c55";ctx.beginPath();ctx.ellipse(actor.x,actor.y-4,size*.23,7,0,0,Math.PI*2);ctx.fill();
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(actor.image,frame*64,row*64,64,64,drawX,drawY,size,size);
+    ctx.fillStyle="#263b36";ctx.font="bold 11px system-ui";ctx.textAlign="center";
+    ctx.fillText("旅人 "+String(index+1).padStart(2,"0"),actor.x,actor.y+8);
+  }
+  function update(dt){
+    actors.forEach(function(actor){
+      actor.x+=actor.speed*actor.direction*dt;
+      if(actor.x>925){actor.x=925;actor.direction=-1;}
+      if(actor.x<35){actor.x=35;actor.direction=1;}
+    });
+  }
+  function loop(now){
+    const dt=Math.min((now-last)/1000,.05);last=now;
+    if(running){elapsed+=dt;update(dt);}
+    background();
+    actors.slice().sort(function(a,b){return a.y-b.y;}).forEach(drawActor);
+    requestAnimationFrame(loop);
+  }
+  toggle.addEventListener("click",function(){running=!running;toggle.textContent=running?"暫停":"繼續";});
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
