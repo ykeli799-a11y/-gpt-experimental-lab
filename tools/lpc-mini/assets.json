@@ -1,8 +1,59 @@
 {
-  "version": 1,
-  "canvas": {
-    "width": 832,
-    "height": 832
+  "version": 2,
+  "source": {
+    "repository": "https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator",
+    "commit": "5062450da9533a28e24c80fb5da959af3c225b82",
+    "credits": "https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/blob/5062450da9533a28e24c80fb5da959af3c225b82/CREDITS.csv"
   },
-  "layers": []
+  "canvas": {
+    "width": 448,
+    "height": 256,
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frames": 7,
+    "directionRows": 4,
+    "previewDirectionRow": 2
+  },
+  "layers": [
+    {
+      "id": "body_male",
+      "label": "男性身體",
+      "category": "body",
+      "order": 10,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/body/bodies/male/spellcast.png",
+      "author": "依上游 CREDITS.csv",
+      "license": "多重授權，依素材紀錄",
+      "sourcePath": "body/bodies/male/spellcast.png"
+    },
+    {
+      "id": "pants_orange",
+      "label": "長褲（橘色）",
+      "category": "legs",
+      "order": 20,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/legs/pants2/male/spellcast.png",
+      "author": "依上游 CREDITS.csv",
+      "license": "多重授權，依素材紀錄",
+      "sourcePath": "legs/pants2/male/spellcast.png"
+    },
+    {
+      "id": "cloak_black",
+      "label": "Iverness 黑斗篷",
+      "category": "clothes",
+      "order": 55,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/torso/jacket/iverness/male/spellcast/black.png",
+      "author": "依上游 CREDITS.csv",
+      "license": "多重授權，依素材紀錄",
+      "sourcePath": "torso/jacket/iverness/male/spellcast/black.png"
+    },
+    {
+      "id": "head_human_male",
+      "label": "男性人類頭部",
+      "category": "head",
+      "order": 100,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/head/heads/human/male/spellcast.png",
+      "author": "依上游 CREDITS.csv",
+      "license": "多重授權，依素材紀錄",
+      "sourcePath": "head/heads/human/male/spellcast.png"
+    }
+  ]
 }
