@@ -40,6 +40,8 @@ jobs:
             '/sources/**' \
             '/vite/**' \
             '/scripts/**' \
+            '/styles' \
+            '/styles/**' \
             '/public/**' \
             '/palette_definitions' \
             '/palette_definitions/**' \
