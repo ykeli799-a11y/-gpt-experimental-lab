@@ -30,7 +30,7 @@ select{width:100%;min-height:44px;padding:8px;border-radius:9px;background:#151a
 <main>
 <section class="panel preview-panel">
 <div class="preview-wrap"><canvas id="preview" width="64" height="64" aria-label="角色動畫預覽"></canvas></div>
-<div class="actions"><button id="randomize" class="secondary" type="button">隨機組合</button><button id="export" type="button" disabled>匯出 PNG</button></div>
+<label for="animation" style="display:block;margin-top:12px;font-size:13px;color:#d5b77f">動作 / Animation</label><select id="animation" aria-label="動作"></select><div class="actions"><button id="randomize" class="secondary" type="button">隨機組合</button><button id="export" type="button" disabled>匯出 PNG</button></div>
 <p id="status" role="status" aria-live="polite">正在載入素材清單…</p>
 </section>
 <section class="panel"><h2 style="font-size:16px;margin:0 0 12px">角色圖層</h2><div id="controls"></div></section>
