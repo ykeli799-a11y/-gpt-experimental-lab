@@ -1,5 +1,5 @@
 name: Generate LPC Character
-# Updated after the first verified PNG render; next run syncs outputs safely.
+# Sparse-build fix: include palette_definitions required by official source validation.
 
 on:
   workflow_dispatch:
