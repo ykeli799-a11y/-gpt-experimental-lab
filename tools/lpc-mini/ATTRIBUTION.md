@@ -1,12 +1,18 @@
-# Asset attribution
+# LPC Mini Composer — selected asset credits
 
-No LPC image assets have been copied into this folder yet.
+The current prototype uses these selected upstream LPC assets. Each image has multiple license options; retain the credits and comply with the license selected for redistribution.
 
-For every selected PNG added later, record:
-- asset filename and upstream path
-- author / contributor
-- exact license
-- source URL or upstream commit
-- any required attribution wording
+| Selected layer | Upstream asset | Authors | Licenses | Source |
+|---|---|---|---|---|
+| Male body | `body/bodies/male/spellcast.png` | bluecarrot16; JaidynReiman; Benjamin K. Smith (BenCreating); Evert; Eliza Wyatt (ElizaWy); TheraHedwig; MuffinElZangano; Durrani; Johannes Sjölund (wulax); Stephen Challener (Redshrike) | OGA-BY 3.0; CC-BY-SA 3.0; GPL 3.0 | https://opengameart.org/content/lpc-character-bases |
+| Pants | `legs/pants2/male/spellcast.png` | JaidynReiman; ElizaWy; Bluecarrot16; Johannes Sjölund (wulax); Stephen Challener (Redshrike) | OGA-BY 3.0; GPL 3.0 | https://opengameart.org/content/lpc-expanded-pants |
+| Iverness cloak | `torso/jacket/iverness/male/spellcast/black.png` (credits row is the animation base `torso/jacket/iverness/male/spellcast.png`) | bluecarrot16 | CC-BY-SA 3.0; GPL 3.0 | https://opengameart.org/content/lpc-gentleman |
+| Human male head | `head/heads/human/male/spellcast.png` | bluecarrot16; Benjamin K. Smith (BenCreating); Stephen Challener (Redshrike) | OGA-BY 3.0; CC-BY-SA 3.0; GPL 3.0 | https://opengameart.org/content/lpc-character-bases |
 
-Do not assume every LPC-contributed asset has the same license. Check the individual metadata and upstream `CREDITS.csv` before copying or redistributing it.
+Upstream source: https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator
+
+Pinned upstream commit: `5062450da9533a28e24c80fb5da959af3c225b82`
+
+Full upstream credits: https://github.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/blob/5062450da9533a28e24c80fb5da959af3c225b82/CREDITS.csv
+
+LPC artwork is not all under one license. Check the individual asset row and choose a license option that is compatible with the intended distribution. CC-BY-SA and GPL impose share-alike obligations on derivatives; OGA-BY has its own attribution terms. Do not treat this table as legal advice.
