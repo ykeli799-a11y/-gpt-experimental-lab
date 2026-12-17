@@ -75,13 +75,15 @@ footer{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#
   }
   function drawActor(actor,index){
     if(!actor.image.complete||!actor.image.naturalWidth)return;
-    const frame=Math.floor((elapsed*8+actor.phase)%9);
+    // LPC walk cycle has 9 cells, but cell 0 is the standing transition.
+    // Play only the 8 actual walking frames (1..8) to avoid a broken first step.
+    const walkFrame=Math.floor((elapsed*8+actor.phase)%8)+1;
     const row=actor.direction>0?10:8;
     const size=64*actor.scale;
     const drawX=actor.x-size/2,drawY=actor.y-size+8;
     ctx.fillStyle="#25332c55";ctx.beginPath();ctx.ellipse(actor.x,actor.y-4,size*.23,7,0,0,Math.PI*2);ctx.fill();
     ctx.imageSmoothingEnabled=false;
-    ctx.drawImage(actor.image,frame*64,row*64,64,64,drawX,drawY,size,size);
+    ctx.drawImage(actor.image,walkFrame*64,row*64,64,64,drawX,drawY,size,size);
     ctx.fillStyle="#263b36";ctx.font="bold 11px system-ui";ctx.textAlign="center";
     ctx.fillText("旅人 "+String(index+1).padStart(2,"0"),actor.x,actor.y+8);
   }
