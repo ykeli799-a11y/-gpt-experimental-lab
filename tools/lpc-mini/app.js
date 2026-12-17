@@ -6,6 +6,21 @@ const exportButton=document.getElementById("export"),randomButton=document.getEl
 const animationSelect=document.getElementById("animation");
 let manifest=null,animationName="spellcast",cyclePosition=0,lastFrameTime=0,drawing=false,drawVersion=0;
 const selected=new Map(),imageCache=new Map();
+function genderNow(){
+ const body=manifest.layers.find(x=>x.category==="body"&&x.id===selected.get("body"));
+ return body?.gender||"male";
+}
+function availableItems(category){
+ const gender=genderNow();
+ return manifest.layers.filter(x=>x.category===category&&(category==="body"||!x.gender||x.gender===gender));
+}
+function normalizeSelections(){
+ const categories=[...new Set(manifest.layers.map(x=>x.category))];
+ for(const category of categories){
+  const items=availableItems(category);
+  if(items.length&&!items.some(x=>x.id===selected.get(category)))selected.set(category,items[0].id);
+ }
+}
 function sourceFor(item,name){
  if(!(item.animations||[]).includes(name))return null;
  return item.src.includes("/spellcast/")?item.src.replace("/spellcast/","/"+name+"/"):item.src.replace("/spellcast.png","/"+name+".png");
@@ -25,8 +40,8 @@ function drawPreview(){
 }
 async function drawCharacter(){
  if(!manifest)return;const version=++drawVersion;drawing=true;exportButton.disabled=true;
- const cfg=manifest.animations[animationName];
- const chosen=manifest.layers.filter(x=>selected.get(x.category)===x.id&&sourceFor(x,animationName)).sort((a,b)=>a.order-b.order);
+ const cfg=manifest.animations[animationName],gender=genderNow();
+ const chosen=manifest.layers.filter(x=>selected.get(x.category)===x.id&&(!x.gender||x.gender===gender)&&sourceFor(x,animationName)).sort((a,b)=>a.order-b.order);
  try{
   const loaded=[];
   for(const item of chosen)loaded.push({item,img:await getImage(sourceFor(item,animationName),item.label+"（"+cfg.label+"）")});
@@ -34,22 +49,26 @@ async function drawCharacter(){
   sheet.width=cfg.width;sheet.height=manifest.canvas.height;sheetCtx.clearRect(0,0,sheet.width,sheet.height);
   for(const x of loaded)sheetCtx.drawImage(x.img,0,0);
   exportButton.disabled=loaded.length===0;
-  const skipped=manifest.layers.filter(x=>selected.get(x.category)===x.id&&!sourceFor(x,animationName)).length;
-  statusText.textContent="已載入 "+loaded.length+" 個圖層｜"+cfg.label+"動畫"+(skipped?"（略過 "+skipped+" 個不支援此動畫的圖層）":"");
+  const skipped=manifest.layers.filter(x=>selected.get(x.category)===x.id&&(!x.gender||x.gender===gender)&&!sourceFor(x,animationName)).length;
+  statusText.textContent="已載入 "+loaded.length+" 個圖層｜"+(gender==="female"?"女性":"男性")+"｜"+cfg.label+"動畫"+(skipped?"（略過 "+skipped+" 個不支援此動畫的圖層）":"");
   cyclePosition=0;drawPreview();
  }catch(e){statusText.textContent=e.message+"。請確認網路連線或上游素材路徑。";exportButton.disabled=true;}
  finally{if(version===drawVersion)drawing=false;}
 }
 function renderControls(){
- controls.replaceChildren();const groups=new Map();
- for(const x of manifest.layers){if(!groups.has(x.category))groups.set(x.category,[]);groups.get(x.category).push(x);}
- for(const [category,items] of groups){
+ controls.replaceChildren();const categories=[...new Set(manifest.layers.map(x=>x.category))];
+ for(const category of categories){
+  const items=availableItems(category);if(!items.length)continue;
   const group=document.createElement("section");group.className="group";
-  const title=document.createElement("h3");title.textContent=category;group.append(title);
-  const select=document.createElement("select");select.setAttribute("aria-label",category);
+  const title=document.createElement("h3");title.textContent=({body:"角色性別",head:"頭部",legs:"褲子",shoes:"鞋子",clothes:"服裝",hair:"髮型",weapon_back:"背後武器",weapon_front:"前方武器"}[category]||category);group.append(title);
+  const select=document.createElement("select");select.setAttribute("aria-label",title.textContent);
   for(const x of items){const o=document.createElement("option");o.value=x.id;o.textContent=x.label;select.append(o);}
   select.value=selected.get(category)||items[0].id;
-  select.addEventListener("change",async()=>{selected.set(category,select.value);await drawCharacter();});
+  select.addEventListener("change",async()=>{
+   selected.set(category,select.value);
+   if(category==="body")normalizeSelections();
+   renderControls();await drawCharacter();
+  });
   group.append(select);controls.append(group);
  }
 }
@@ -59,8 +78,11 @@ async function init(){
   manifest=await r.json();if(!manifest.canvas||!Array.isArray(manifest.layers)||!manifest.animations)throw new Error("素材清單格式不完整");
   sheet.width=manifest.animations.spellcast.width;sheet.height=manifest.canvas.height;
   preview.width=manifest.canvas.frameWidth;preview.height=manifest.canvas.frameHeight;
-  for(const x of manifest.layers)if(!selected.has(x.category))selected.set(x.category,x.id);
-  renderControls();animationSelect.replaceChildren();
+  for(const category of [...new Set(manifest.layers.map(x=>x.category))]){
+   const items=manifest.layers.filter(x=>x.category===category);
+   selected.set(category,items[0].id);
+  }
+  normalizeSelections();renderControls();animationSelect.replaceChildren();
   for(const [key,cfg] of Object.entries(manifest.animations)){const o=document.createElement("option");o.value=key;o.textContent=cfg.label;animationSelect.append(o);}
   animationSelect.addEventListener("change",async()=>{animationName=animationSelect.value;cyclePosition=0;await drawCharacter();});
   await drawCharacter();
@@ -71,13 +93,17 @@ function animate(t){
  requestAnimationFrame(animate);
 }
 exportButton.addEventListener("click",()=>{
- try{const a=document.createElement("a");a.download="lpc-character-"+animationName+".png";a.href=sheet.toDataURL("image/png");a.click();statusText.textContent="PNG 已產生，請查看瀏覽器下載項目。";}
+ try{const a=document.createElement("a");a.download="lpc-character-"+genderNow()+"-"+animationName+".png";a.href=sheet.toDataURL("image/png");a.click();statusText.textContent="PNG 已產生，請查看瀏覽器下載項目。";}
  catch(e){statusText.textContent="匯出失敗：Canvas 可能受到跨來源圖片限制。"+e.message;}
 });
 randomButton.addEventListener("click",async()=>{
- if(!manifest)return;const groups=new Map();
- for(const x of manifest.layers){if(!groups.has(x.category))groups.set(x.category,[]);groups.get(x.category).push(x);}
- for(const [cat,items] of groups)selected.set(cat,items[Math.floor(Math.random()*items.length)].id);
- renderControls();await drawCharacter();
+ if(!manifest)return;
+ const bodyItems=availableItems("body");selected.set("body",bodyItems[Math.floor(Math.random()*bodyItems.length)].id);
+ normalizeSelections();
+ for(const category of [...new Set(manifest.layers.map(x=>x.category))]){
+  if(category==="body")continue;
+  const items=availableItems(category);if(items.length)selected.set(category,items[Math.floor(Math.random()*items.length)].id);
+ }
+ normalizeSelections();renderControls();await drawCharacter();
 });
 init().then(()=>requestAnimationFrame(animate));
