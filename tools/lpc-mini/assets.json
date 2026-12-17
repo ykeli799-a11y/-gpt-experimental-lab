@@ -58,6 +58,46 @@
       "license": "OGA-BY 3.0; CC-BY-SA 3.0; GPL 3.0",
       "sourcePath": "head/heads/human/male/spellcast.png",
       "creditUrl": "https://opengameart.org/content/lpc-character-bases"
+    },
+    {
+      "id": "shoes_revised",
+      "label": "Revised 鞋子",
+      "category": "shoes",
+      "order": 15,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/feet/shoes/revised/male/spellcast.png",
+      "author": "JaidynReiman; ElizaWy; Bluecarrot16; Stephen Challener (Redshrike); Johannes Sjölund (wulax)",
+      "license": "OGA-BY 3.0; GPL 3.0",
+      "sourcePath": "feet/shoes/revised/male/spellcast.png"
+    },
+    {
+      "id": "chainmail",
+      "label": "鎖子甲",
+      "category": "clothes",
+      "order": 55,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/torso/chainmail/male/spellcast.png",
+      "author": "Johannes Sjölund (wulax); Napsio (Vitruvian Studio); JaidynReiman",
+      "license": "OGA-BY 3.0; CC-BY-SA 3.0; GPL 3.0",
+      "sourcePath": "torso/chainmail/male/spellcast.png"
+    },
+    {
+      "id": "hair_afro",
+      "label": "Afro 髮型",
+      "category": "hair",
+      "order": 120,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/hair/afro/adult/spellcast.png",
+      "author": "bluecarrot16",
+      "license": "CC0",
+      "sourcePath": "hair/afro/adult/spellcast.png"
+    },
+    {
+      "id": "hair_cornrows",
+      "label": "Cornrows 編髮",
+      "category": "hair",
+      "order": 120,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/hair/cornrows/adult/spellcast.png",
+      "author": "ElizaWy; bluecarrot16",
+      "license": "CC0",
+      "sourcePath": "hair/cornrows/adult/spellcast.png"
     }
   ]
 }
