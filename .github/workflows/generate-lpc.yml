@@ -35,6 +35,7 @@ jobs:
             '/index.html' \
             '/vite.config.ts' \
             '/tsconfig.json' \
+            '/.agents/skills/**' \
             '/sources/**' \
             '/vite/**' \
             '/scripts/**' \
