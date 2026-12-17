@@ -30,7 +30,8 @@
         "walk",
         "idle",
         "slash"
-      ]
+      ],
+      "gender": "male"
     },
     {
       "id": "pants_orange",
@@ -47,7 +48,8 @@
         "walk",
         "idle",
         "slash"
-      ]
+      ],
+      "gender": "male"
     },
     {
       "id": "cloak_black",
@@ -63,7 +65,8 @@
         "spellcast",
         "walk",
         "slash"
-      ]
+      ],
+      "gender": "male"
     },
     {
       "id": "head_human_male",
@@ -80,7 +83,8 @@
         "walk",
         "idle",
         "slash"
-      ]
+      ],
+      "gender": "male"
     },
     {
       "id": "shoes_revised",
@@ -96,7 +100,8 @@
         "walk",
         "idle",
         "slash"
-      ]
+      ],
+      "gender": "male"
     },
     {
       "id": "chainmail",
@@ -112,7 +117,8 @@
         "walk",
         "idle",
         "slash"
-      ]
+      ],
+      "gender": "male"
     },
     {
       "id": "hair_afro",
@@ -176,7 +182,8 @@
         "walk",
         "idle",
         "slash"
-      ]
+      ],
+      "gender": "male"
     },
     {
       "id": "sword_bg",
@@ -202,6 +209,114 @@
       "sourcePath": "weapon/sword/arming/universal/idle/fg.png",
       "animations": [
         "idle"
+      ]
+    },
+    {
+      "id": "body_female",
+      "label": "女性身體",
+      "category": "body",
+      "order": 10,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/body/bodies/female/spellcast.png",
+      "author": "Benjamin K. Smith (BenCreating); bluecarrot16; TheraHedwig; Evert; MuffinElZangano; Durrani; Pierre Vigier (pvigier); ElizaWy; Matthew Krohn (makrohn); Johannes Sjölund (wulax); Stephen Challener (Redshrike)",
+      "license": "OGA-BY 3.0; CC-BY-SA 3.0; GPL 3.0",
+      "sourcePath": "body/bodies/female/spellcast.png",
+      "creditUrl": "https://opengameart.org/content/lpc-character-bases",
+      "gender": "female",
+      "animations": [
+        "spellcast",
+        "walk",
+        "idle",
+        "slash"
+      ]
+    },
+    {
+      "id": "head_female",
+      "label": "女性人類頭部",
+      "category": "head",
+      "order": 100,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/head/heads/human/female/spellcast.png",
+      "author": "bluecarrot16; Benjamin K. Smith (BenCreating); Stephen Challener (Redshrike)",
+      "license": "OGA-BY 3.0; CC-BY-SA 3.0; GPL 3.0",
+      "sourcePath": "head/heads/human/female/spellcast.png",
+      "creditUrl": "https://opengameart.org/content/lpc-character-bases",
+      "gender": "female",
+      "animations": [
+        "spellcast",
+        "walk",
+        "idle",
+        "slash"
+      ]
+    },
+    {
+      "id": "pants_thin",
+      "label": "長褲（纖細體型）",
+      "category": "legs",
+      "order": 20,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/legs/pants2/thin/spellcast.png",
+      "author": "ElizaWy; JaidynReiman; Johannes Sjölund (wulax); Stephen Challener (Redshrike)",
+      "license": "OGA-BY 3.0",
+      "sourcePath": "legs/pants2/thin/spellcast.png",
+      "creditUrl": "https://opengameart.org/content/lpc-expanded-pants",
+      "gender": "female",
+      "animations": [
+        "spellcast",
+        "walk",
+        "idle",
+        "slash"
+      ]
+    },
+    {
+      "id": "shoes_thin",
+      "label": "Revised 鞋子（纖細體型）",
+      "category": "shoes",
+      "order": 15,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/feet/shoes/revised/thin/spellcast.png",
+      "author": "ElizaWy; JaidynReiman",
+      "license": "OGA-BY 3.0",
+      "sourcePath": "feet/shoes/revised/thin/spellcast.png",
+      "creditUrl": "https://opengameart.org/content/lpc-expanded-socks-shoes",
+      "gender": "female",
+      "animations": [
+        "spellcast",
+        "walk",
+        "idle",
+        "slash"
+      ]
+    },
+    {
+      "id": "chainmail_female",
+      "label": "女性鎖子甲",
+      "category": "clothes",
+      "order": 55,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/torso/chainmail/female/spellcast.png",
+      "author": "Johannes Sjölund (wulax); Napsio (Vitruvian Studio); JaidynReiman",
+      "license": "OGA-BY 3.0; CC-BY-SA 3.0; GPL 3.0",
+      "sourcePath": "torso/chainmail/female/spellcast.png",
+      "creditUrl": "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+      "gender": "female",
+      "animations": [
+        "spellcast",
+        "walk",
+        "idle",
+        "slash"
+      ]
+    },
+    {
+      "id": "armor_leather_female",
+      "label": "女性皮革護甲",
+      "category": "clothes",
+      "order": 55,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/torso/armour/leather/female/spellcast.png",
+      "author": "Michael Whitlock (bigbeargames); Matthew Krohn (makrohn); Johannes Sjölund (wulax); bluecarrot16; JaidynReiman",
+      "license": "OGA-BY 3.0; CC-BY-SA 3.0; GPL 3.0",
+      "sourcePath": "torso/armour/leather/female/spellcast.png",
+      "creditUrl": "https://opengameart.org/content/lpc-medieval-fantasy-character-sprites",
+      "gender": "female",
+      "animations": [
+        "spellcast",
+        "walk",
+        "idle",
+        "slash"
       ]
     }
   ],
