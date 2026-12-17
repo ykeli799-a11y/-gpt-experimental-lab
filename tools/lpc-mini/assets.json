@@ -124,20 +124,20 @@
       "label": "武器：劍（背層）",
       "category": "weapon_back",
       "order": 5,
-      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/weapon/sword/arming/universal/bg/idle.png",
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/weapon/sword/arming/universal/idle/bg.png",
       "author": "ElizaWy; JaidynReiman",
       "license": "OGA-BY 3.0",
-      "sourcePath": "weapon/sword/arming/universal/bg/idle.png"
+      "sourcePath": "weapon/sword/arming/universal/idle/bg.png"
     },
     {
       "id": "sword_fg",
       "label": "武器：劍（前層）",
       "category": "weapon_front",
       "order": 130,
-      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/weapon/sword/arming/universal/fg/idle.png",
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/weapon/sword/arming/universal/idle/fg.png",
       "author": "ElizaWy; JaidynReiman",
       "license": "OGA-BY 3.0",
-      "sourcePath": "weapon/sword/arming/universal/fg/idle.png"
+      "sourcePath": "weapon/sword/arming/universal/idle/fg.png"
     }
   ],
   "animations": [
