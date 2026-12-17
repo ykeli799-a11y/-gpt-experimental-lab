@@ -43,18 +43,14 @@ jobs:
         working-directory: tools/lpc-character-generator
         run: |
           npm run build
-          cd ../..
-          npm run dev -- --host 127.0.0.1 > /tmp/lpc-vite.log 2>&1 &
+          npm run dev -- --host 127.0.0.1 --port 4173 --strictPort > /tmp/lpc-vite.log 2>&1 &
           echo $! > /tmp/lpc-vite.pid
+          cd ../..
           for i in $(seq 1 60); do
             if curl -fsS http://127.0.0.1:4173/ >/dev/null; then break; fi
-            if curl -fsS http://127.0.0.1:5173/ >/dev/null; then
-              sed -i 's/4173/5173/g' tools/lpc-auto/generate.mjs
-              break
-            fi
             sleep 2
           done
-          if ! curl -fsS http://127.0.0.1:5173/ >/dev/null; then
+          if ! curl -fsS http://127.0.0.1:4173/ >/dev/null; then
             cat /tmp/lpc-vite.log
             exit 1
           fi
