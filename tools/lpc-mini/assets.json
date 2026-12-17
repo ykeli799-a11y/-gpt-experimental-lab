@@ -98,6 +98,60 @@
       "author": "ElizaWy; bluecarrot16",
       "license": "CC0",
       "sourcePath": "hair/cornrows/adult/spellcast.png"
+    },
+    {
+      "id": "hair_bob",
+      "label": "Bob 短髮",
+      "category": "hair",
+      "order": 120,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/hair/bob/adult/spellcast.png",
+      "author": "ElizaWy; bluecarrot16",
+      "license": "CC0",
+      "sourcePath": "hair/bob/adult/spellcast.png"
+    },
+    {
+      "id": "armor_leather",
+      "label": "皮革護甲",
+      "category": "clothes",
+      "order": 55,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/torso/armour/leather/male/spellcast.png",
+      "author": "Michael Whitlock; Matthew Krohn; Johannes Sjölund; bluecarrot16; JaidynReiman",
+      "license": "OGA-BY 3.0; CC-BY-SA 3.0; GPL 3.0",
+      "sourcePath": "torso/armour/leather/male/spellcast.png"
+    },
+    {
+      "id": "sword_bg",
+      "label": "武器：劍（背層）",
+      "category": "weapon_back",
+      "order": 5,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/weapon/sword/arming/universal/bg/idle.png",
+      "author": "ElizaWy; JaidynReiman",
+      "license": "OGA-BY 3.0",
+      "sourcePath": "weapon/sword/arming/universal/bg/idle.png"
+    },
+    {
+      "id": "sword_fg",
+      "label": "武器：劍（前層）",
+      "category": "weapon_front",
+      "order": 130,
+      "src": "https://raw.githubusercontent.com/LiberatedPixelCup/Universal-LPC-Spritesheet-Character-Generator/5062450da9533a28e24c80fb5da959af3c225b82/spritesheets/weapon/sword/arming/universal/fg/idle.png",
+      "author": "ElizaWy; JaidynReiman",
+      "license": "OGA-BY 3.0",
+      "sourcePath": "weapon/sword/arming/universal/fg/idle.png"
     }
-  ]
+  ],
+  "animations": [
+    "spellcast",
+    "walk",
+    "idle",
+    "run",
+    "slash",
+    "thrust",
+    "hurt",
+    "shoot",
+    "jump",
+    "sit",
+    "combat_idle"
+  ],
+  "defaultAnimation": "spellcast"
 }
