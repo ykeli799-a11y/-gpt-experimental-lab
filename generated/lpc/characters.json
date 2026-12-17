@@ -5,7 +5,7 @@
     "selection": {
       "id": "01",
       "skin": "light",
-      "hair": "violet",
+      "hair": "Natural_violet",
       "pants": "orange"
     },
     "selectionHash": "sex=male&body=Body_Color_light&head=Human_Male_light&hair=Natural_violet&jacket=Iverness_cloak_black&legs=Long_Pants_orange&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
@@ -20,14 +20,14 @@
     "selection": {
       "id": "02",
       "skin": "amber",
-      "hair": "black",
+      "hair": "Bob_black",
       "pants": "navy"
     },
-    "selectionHash": "sex=male&body=Body_Color_amber&head=Human_Male_amber&hair=Natural_black&jacket=Iverness_cloak_black&legs=Long_Pants_navy&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "selectionHash": "sex=male&body=Body_Color_amber&head=Human_Male_amber&hair=Bob_black&jacket=Iverness_cloak_black&legs=Long_Pants_navy&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
     "width": 1536,
     "height": 5760,
     "drawCalls": 85,
-    "sha256": "5917afb33764ce53a36a51606f061e2213f03af2c147bd53360e64bac4bf1431"
+    "sha256": "7f8a2b0ff7fbac4f9fcc63135c6adf80a78004edc9d96ac7724695aea7eea58e"
   },
   {
     "id": "03",
@@ -35,14 +35,14 @@
     "selection": {
       "id": "03",
       "skin": "olive",
-      "hair": "dark_brown",
+      "hair": "Braid_blonde",
       "pants": "tan"
     },
-    "selectionHash": "sex=male&body=Body_Color_olive&head=Human_Male_olive&hair=Natural_dark_brown&jacket=Iverness_cloak_black&legs=Long_Pants_tan&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "selectionHash": "sex=male&body=Body_Color_olive&head=Human_Male_olive&hair=Braid_blonde&jacket=Iverness_cloak_black&legs=Long_Pants_tan&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
     "width": 1536,
     "height": 5760,
-    "drawCalls": 85,
-    "sha256": "29f445e8b3d23b3eb973cc680efe68f6d1205e8605a4d4efedb763a1f7342c3f"
+    "drawCalls": 100,
+    "sha256": "b45223a13eb6fcb9ffa81c26a99a92312c20c54463ed60e8b55d122a4e4b6727"
   },
   {
     "id": "04",
@@ -50,14 +50,14 @@
     "selection": {
       "id": "04",
       "skin": "taupe",
-      "hair": "red",
+      "hair": "Spiked_red",
       "pants": "gray"
     },
-    "selectionHash": "sex=male&body=Body_Color_taupe&head=Human_Male_taupe&hair=Natural_red&jacket=Iverness_cloak_black&legs=Long_Pants_gray&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "selectionHash": "sex=male&body=Body_Color_taupe&head=Human_Male_taupe&hair=Spiked_red&jacket=Iverness_cloak_black&legs=Long_Pants_gray&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
     "width": 1536,
     "height": 5760,
     "drawCalls": 85,
-    "sha256": "2f28d38d30e4f2102458c78d069c673b935dcf3ed811d85d23b91043dd9ffd09"
+    "sha256": "8792197b5cf13ff0efc970529ab82b744abc8223667eda7101aa71bd7f0bf326"
   },
   {
     "id": "05",
@@ -65,14 +65,14 @@
     "selection": {
       "id": "05",
       "skin": "bronze",
-      "hair": "blue",
+      "hair": "Long_blue",
       "pants": "green"
     },
-    "selectionHash": "sex=male&body=Body_Color_bronze&head=Human_Male_bronze&hair=Natural_blue&jacket=Iverness_cloak_black&legs=Long_Pants_green&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "selectionHash": "sex=male&body=Body_Color_bronze&head=Human_Male_bronze&hair=Long_blue&jacket=Iverness_cloak_black&legs=Long_Pants_green&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
     "width": 1536,
     "height": 5760,
     "drawCalls": 85,
-    "sha256": "47927b295907ac1583f56e02e3a6d808a6879449d83b09e5328ae9bec9a9b4c1"
+    "sha256": "eae57e9c3276951bd10c4fb37ba1de56c3ba0dbd979f326ef5d7adfe3ee7193f"
   },
   {
     "id": "06",
@@ -80,14 +80,14 @@
     "selection": {
       "id": "06",
       "skin": "brown",
-      "hair": "white",
+      "hair": "Plain_white",
       "pants": "bluegray"
     },
-    "selectionHash": "sex=male&body=Body_Color_brown&head=Human_Male_brown&hair=Natural_white&jacket=Iverness_cloak_black&legs=Long_Pants_bluegray&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "selectionHash": "sex=male&body=Body_Color_brown&head=Human_Male_brown&hair=Plain_white&jacket=Iverness_cloak_black&legs=Long_Pants_bluegray&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
     "width": 1536,
     "height": 5760,
     "drawCalls": 85,
-    "sha256": "755a5b595d98e6008b0c3415e2cf07e7abddb17a1f4aff8e641494d501d4e34a"
+    "sha256": "8a2f61fab64c5f969f938dd0ed1289b64007cb69d91d05a6110dd5d0ed329b7f"
   },
   {
     "id": "07",
@@ -95,14 +95,14 @@
     "selection": {
       "id": "07",
       "skin": "black",
-      "hair": "orange",
+      "hair": "Cowlick_orange",
       "pants": "red"
     },
-    "selectionHash": "sex=male&body=Body_Color_black&head=Human_Male_black&hair=Natural_orange&jacket=Iverness_cloak_black&legs=Long_Pants_red&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "selectionHash": "sex=male&body=Body_Color_black&head=Human_Male_black&hair=Cowlick_orange&jacket=Iverness_cloak_black&legs=Long_Pants_red&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
     "width": 1536,
     "height": 5760,
     "drawCalls": 85,
-    "sha256": "4b130118815605591ce800044954212d891844d76dd978f9500cde76e9408036"
+    "sha256": "6ade19f30f64b8c2fee8ebcdb9ee02073d4fc49daf248d7e5732b729f1b9aac5"
   },
   {
     "id": "08",
@@ -110,7 +110,7 @@
     "selection": {
       "id": "08",
       "skin": "light",
-      "hair": "purple",
+      "hair": "Natural_purple",
       "pants": "black"
     },
     "selectionHash": "sex=male&body=Body_Color_light&head=Human_Male_light&hair=Natural_purple&jacket=Iverness_cloak_black&legs=Long_Pants_black&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
@@ -125,14 +125,14 @@
     "selection": {
       "id": "09",
       "skin": "amber",
-      "hair": "gray",
+      "hair": "Bob_gray",
       "pants": "yellow"
     },
-    "selectionHash": "sex=male&body=Body_Color_amber&head=Human_Male_amber&hair=Natural_gray&jacket=Iverness_cloak_black&legs=Long_Pants_yellow&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "selectionHash": "sex=male&body=Body_Color_amber&head=Human_Male_amber&hair=Bob_gray&jacket=Iverness_cloak_black&legs=Long_Pants_yellow&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
     "width": 1536,
     "height": 5760,
     "drawCalls": 85,
-    "sha256": "0a76b045991828b001fcb9aa853b025eb4efe5a1b46864e796824b19c397bb89"
+    "sha256": "60bb7f1e8b7411cbb916a7e4a5148d6e0b29f173d7044d4aa11a4a1f6f8d3b39"
   },
   {
     "id": "10",
@@ -140,13 +140,13 @@
     "selection": {
       "id": "10",
       "skin": "olive",
-      "hair": "blonde",
+      "hair": "Braid_dark_brown",
       "pants": "purple"
     },
-    "selectionHash": "sex=male&body=Body_Color_olive&head=Human_Male_olive&hair=Natural_blonde&jacket=Iverness_cloak_black&legs=Long_Pants_purple&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
+    "selectionHash": "sex=male&body=Body_Color_olive&head=Human_Male_olive&hair=Braid_dark_brown&jacket=Iverness_cloak_black&legs=Long_Pants_purple&shoes=Revised_Shoes_bluegray&weapon=Longsword_longsword",
     "width": 1536,
     "height": 5760,
-    "drawCalls": 85,
-    "sha256": "b32bda3abf3d94ecee09bb3228cee1d0f7f1f22215ebe6c92bf54c353586e37c"
+    "drawCalls": 100,
+    "sha256": "cfa5e981ee4bac605a8f1bf38872b08b11a0fc0a1bfb3ea42ba54e576dad41a1"
   }
 ]
