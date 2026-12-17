@@ -1,4 +1,5 @@
 name: Generate LPC Character
+# Updated after the first verified PNG render; next run syncs outputs safely.
 
 on:
   workflow_dispatch:
