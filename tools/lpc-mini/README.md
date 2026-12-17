@@ -13,7 +13,7 @@ A lightweight Traditional Chinese character composer using a curated subset of t
 - Layers are only included in animations listed as supported in `assets.json`. The black cloak supports spellcast, walk and slash; sword layers are currently static and shown only in idle.
 - Draws using LPC layer order and exports the currently selected animation as a transparent PNG sprite sheet.
 - One-tap male/female presets, mobile-first controls and random composition.
-- Body skin-tone recoloring based on the upstream ULPC body palette (light, amber, olive, taupe, bronze, brown, black, blue and lavender). Recoloring changes only matching body palette pixels; clothing and hair are untouched.
+- Body skin-tone recoloring based on the upstream ULPC body palette (light, amber, olive, taupe, bronze, brown, black, blue and lavender). Recoloring applies to matching skin palette pixels in both body and head layers; clothing and hair are untouched.
 - Exact author/license/source notes are in `ATTRIBUTION.md`.
 
 ## Run
