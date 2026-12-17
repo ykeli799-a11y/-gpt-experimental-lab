@@ -4,10 +4,12 @@ A lightweight Traditional Chinese character composer using a curated subset of t
 
 ## Current prototype
 
-- 12 selected upstream layers: body, head, three hairstyles, pants, shoes, cloak, chainmail, leather armor and sword layers.
+- Male and female body presets with gender-aware compatible heads, pants, shoes and armor; shared hairstyles and sword layers remain reusable.
+- 18 selected upstream layers across the two body types: body, head, three hairstyles, pants, shoes, cloak, chainmail, leather armor and sword layers.
 - Reuses layers by category; choose one option per category.
 - Four animation previews: spellcast, walk, idle and slash.
 - Uses the LPC animation frame sizes and frame cycles: spellcast 7 frames, walk 8 moving frames (the initial standing frame is skipped), idle 0-0-1, slash 6 frames.
+- Changing the body preset automatically switches incompatible head, pants, shoes and armor layers to the matching body type.
 - Layers are only included in animations listed as supported in `assets.json`. The black cloak supports spellcast, walk and slash; sword layers are currently static and shown only in idle.
 - Draws using LPC layer order and exports the currently selected animation as a transparent PNG sprite sheet.
 - Mobile-first controls and random composition.
